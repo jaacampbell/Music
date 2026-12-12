@@ -176,7 +176,7 @@ export default function PublicityDesk({ brand }: { brand: ArtistBrandRow | null 
 }
 
 function TargetEditor({ target, busy, onChange }: { target: Target; busy: boolean; onChange: (target: Target, stage: string, evidence: string) => void }): React.JSX.Element {
-  const [stage, setStage] = useState(target.outreach_status || "research");
+  const [stage, setStage] = useState(stages.some((item) => item === target.outreach_status) ? target.outreach_status || "research" : "research");
   const [evidence, setEvidence] = useState(target.evidence || "");
   return (
     <div className={styles.targetEditor}>
