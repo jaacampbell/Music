@@ -101,7 +101,7 @@ export default function Madam3PressPage(): React.JSX.Element {
         <div className={styles.assetGrid}>
           <article className={styles.assetHero}><div className={styles.placeholderArt} aria-hidden="true">M<span>3</span></div><div><span>PHOTOGRAPHY</span><h3>Original press portraits</h3><p>High-resolution approved photos requested from the artist. Contact MISSY for usable files, captions and image credit.</p><a href="#inquiries">Request press images ↗</a></div></article>
           <article><span>ARTWORK</span><h3>Official single artwork</h3><p>Cover artwork can be viewed on Apple Music. Original downloadable files are pending rights and source approval.</p><a href={catalog[0].url} target="_blank" rel="noreferrer">View official release ↗</a></article>
-          <article><span>ONE-SHEET</span><h3>Shareable electronic press kit</h3><p>Use the print/save control at the top of this page to produce a current PDF from this EPK.</p><a href="#top">Open EPK controls ↑</a></article>
+          <article><span>ONE-SHEET</span><h3>Shareable electronic press kit</h3><p>Download the two-page electronic press kit, or print this press page for a current one-sheet.</p><a href="/madam3/MADAM3-EPK.pdf" download>Download PDF EPK ↓</a><a href="#top">Open EPK controls ↑</a></article>
           <article><span>EDITORIAL COPY</span><h3>Verified bio & media angles</h3><p>Copy the approved working introduction above and request artist confirmation before publication or syndication.</p><a href="#bio">Review biography ↗</a></article>
         </div>
       </section>

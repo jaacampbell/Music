@@ -15,7 +15,8 @@ export function PressActions({ shortBio }: { shortBio: string }): React.JSX.Elem
   }
   return (
     <div className={styles.actionGroup}>
-      <button type="button" className={styles.primaryButton} onClick={() => window.print()}>Print / save EPK as PDF <span aria-hidden="true">↗</span></button>
+      <a href="/madam3/MADAM3-EPK.pdf" download className={styles.primaryButton}>Download EPK PDF <span aria-hidden="true">↓</span></a>
+      <button type="button" className={styles.secondaryButton} onClick={() => window.print()}>Print page</button>
       <button type="button" className={styles.secondaryButton} onClick={() => void copyBio()}>{copied ? "Short bio copied ✓" : "Copy short bio"}</button>
     </div>
   );
