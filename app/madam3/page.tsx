@@ -44,7 +44,7 @@ export default async function Madam3Page(): Promise<React.JSX.Element> {
     <main className={styles.page}>
       <nav className={styles.nav} aria-label="MADAM3 navigation">
         <a href="#top" className={styles.logo}>MADAM<span>3</span></a>
-        <div><a href="#music">Music</a><a href="#identity">The Artist</a><a href="#press">Press</a></div>
+        <div><a href="#music">Music</a><a href="#identity">The Artist</a><a href="/madam3/press">Press / EPK</a></div>
         <a className={styles.listenNav} href={APPLE_ARTIST} target="_blank" rel="noreferrer">Listen ↗</a>
       </nav>
 
@@ -60,7 +60,7 @@ export default async function Madam3Page(): Promise<React.JSX.Element> {
           <p className={styles.tagline}>Music with a point of view.<br />Personality that doesn’t disappear.</p>
           <div className={styles.heroActions}>
             <a href={NEED_M3} target="_blank" rel="noreferrer" className={styles.pinkButton}>Listen to Need M3 <span>↗</span></a>
-            <a href="#identity" className={styles.textButton}>Meet MADAM3 ↓</a>
+            <a href="#identity" className={styles.textButton}>Meet MADAM3 ↓</a><a href="/madam3/press" className={styles.pressButton}>Press / EPK ↗</a>
           </div>
         </div>
         <div className={styles.heroArtwork} aria-label="MADAM3 artist identity artwork">
@@ -72,20 +72,25 @@ export default async function Madam3Page(): Promise<React.JSX.Element> {
       </section>
 
       <section className={styles.featured} id="music">
-        <div className={styles.sectionLead}><span className={styles.eyebrow}>01 / MUSIC</span><h2>The music is<br /><em>already out.</em></h2><p>Start with the official recorded catalog. No fake coming-soon announcements.</p></div>
+        <div className={styles.sectionLead}><span className={styles.eyebrow}>01 / MUSIC</span><h2>The music is<br /><em>already out.</em></h2><p>Independent releases, personal presence and an evolving sound. Follow the official music catalog.</p></div>
         <div className={styles.single}>
-          <div className={styles.cover}><span className={styles.coverTop}>MADAM3 / 2025</span><strong>NEED<br /><i>M3</i></strong><small>OFFICIAL RELEASE · COVER ARTWORK TO BE PROVIDED</small></div>
+          <div className={styles.cover}><span className={styles.coverTop}>MADAM3 / 2025</span><strong>NEED<br /><i>M3</i></strong><small>TYPOGRAPHIC STUDY · ORIGINAL ART ON APPLE MUSIC</small></div>
           <div className={styles.singleInfo}>
             <span className={styles.releaseLabel}>SINGLE · NOVEMBER 26, 2025</span>
             <h3>Need M3</h3>
             <p className={styles.feat}>feat. Don&apos;t Play With Me &amp; Popset</p>
-            <p>Hip-Hop/Rap. Released under Madam3. Open the original artist and release listings for verified audio and platform information.</p>
+            <p>A released hip-hop/rap single from MADAM3, with a confident performance-led creative identity.</p>
             <div className={styles.singleActions}>
               <a href={NEED_M3} target="_blank" rel="noreferrer">Listen to the single ↗</a>
               <a href={APPLE_ARTIST} target="_blank" rel="noreferrer">Apple Music artist profile ↗</a>
             </div>
-            <small className={styles.recordNote}>Original high-resolution release artwork and detailed credits will appear after they are supplied and approved.</small>
+            <small className={styles.recordNote}>For credits and original media assets, visit the EPK or contact the publicity desk.</small>
           </div>
+        </div>
+        <div className={styles.moreReleases}>
+          <p>ALSO ON APPLE MUSIC / 2026</p>
+          <a href="https://music.apple.com/us/album/at-the-party-feat-og-purpin-single/1868423163" target="_blank" rel="noreferrer"><strong>At The Party</strong><span>feat. OG Purpin</span><b>↗</b></a>
+          <a href="https://music.apple.com/us/album/i-aint-sorry-single/1895327996" target="_blank" rel="noreferrer"><strong>I Ain&apos;t Sorry</strong><span>Single</span><b>↗</b></a>
         </div>
       </section>
 
@@ -107,12 +112,12 @@ export default async function Madam3Page(): Promise<React.JSX.Element> {
 
       <section className={styles.press} id="press">
         <div><span className={styles.eyebrow}>04 / PRESS & BOOKING</span><h2>Meet the team<br />behind the movement.</h2></div>
-        <div className={styles.pressRight}><div><strong>MISSY</strong><span>PUBLICITY COORDINATION</span></div><p>MISSY leads the artist&apos;s internal press research, interview strategy and media outreach planning with Out the City. Press details and booking contacts will be published once the artist-approved electronic press kit is ready.</p><p className={styles.pressDisclaimer}>MADAM3 is in artist-development discussions. This page does not announce a signed Out the City Records or publishing agreement.</p></div>
+        <div className={styles.pressRight}><div><strong>MISSY</strong><span>PUBLICITY COORDINATION</span></div><p>MISSY coordinates publicity strategy, press inquiries, interview requests, media assets and appearance opportunities through Out the City Artist Development.</p><a href="/madam3/press" className={styles.epkButton}>Open electronic press kit / contact MISSY ↗</a><p className={styles.pressDisclaimer}>Artist development is underway. This page does not announce a signed recording or publishing agreement.</p></div>
       </section>
 
       <footer className={styles.footer}>
         <div><strong>MADAM<span>3</span></strong><p>Music. Personality. Presence.</p></div>
-        <div className={styles.footerLinks}><a href={APPLE_ARTIST} target="_blank" rel="noreferrer">APPLE MUSIC ↗</a><a href={NEED_M3} target="_blank" rel="noreferrer">NEED M3 ↗</a>{featured.map((link) => <a href={link.url} key={link.id} target="_blank" rel="noreferrer">{link.label} ↗</a>)}</div>
+        <div className={styles.footerLinks}><a href="/madam3/press">PRESS / EPK ↗</a><a href={APPLE_ARTIST} target="_blank" rel="noreferrer">APPLE MUSIC ↗</a><a href={NEED_M3} target="_blank" rel="noreferrer">NEED M3 ↗</a>{featured.map((link) => <a href={link.url} key={link.id} target="_blank" rel="noreferrer">{link.label} ↗</a>)}</div>
         <small>© 2026 MADAM3 · PUBLIC ARTIST PROFILE · ARTIST RIGHTS RESERVED</small>
       </footer>
     </main>
