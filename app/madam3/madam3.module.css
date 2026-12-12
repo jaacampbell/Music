@@ -81,3 +81,21 @@
 @media(max-width:1050px){.moreReleases{grid-column:1/-1;margin-top:25px}}
 @media(max-width:720px){.moreReleases{margin-top:22px}.moreReleases a{min-height:86px}.pressButton{width:100%}}
 @media(max-width:440px){.moreReleases{grid-template-columns:1fr}}
+
+/* Artist-supplied editorial photography */
+.hero{grid-template-columns:72px minmax(0,1.18fr) minmax(0,1fr);min-height:min(780px,90vh)}
+.heroCopy{align-self:center;padding:85px 28px 105px clamp(24px,5vw,80px)}
+.heroCopy h1{font-size:clamp(66px,10.6vw,172px);white-space:nowrap}
+.heroArtwork{isolation:isolate;min-height:500px;border-left:1px solid #6d3a55}
+.heroArtwork:before{display:none}
+.heroPhoto{object-fit:cover;object-position:center 35%}
+.photoMark{position:absolute;z-index:2;bottom:83px;right:22px;color:#fff4f9;background:#1a111ac9;padding:10px 13px;letter-spacing:.12em;font-size:9px;font-weight:850;border:1px solid #c88aaa}
+.photoSection{padding:100px clamp(20px,6vw,100px);background:linear-gradient(145deg,#211523,#120e15)}
+.photoSectionHead{display:grid;grid-template-columns:1fr minmax(220px,350px);gap:30px;align-items:end;margin-bottom:35px}
+.photoSectionHead h2{font-size:clamp(42px,6vw,88px);line-height:.96;letter-spacing:-.06em;margin:15px 0 0}
+.photoSectionHead h2 em{color:var(--hot);font-style:normal}
+.photoSectionHead p{color:#c5b1bf;font-size:14px;line-height:1.8}
+.photoCollectionLink{display:inline-block;margin-top:28px;color:#ffc8e2!important;border:1px solid #b67498;padding:15px 22px;font-weight:850;font-size:12px;letter-spacing:.04em}
+.photoCollectionLink:hover{background:#4b293f}
+@media(max-width:1050px){.hero{grid-template-columns:55px minmax(0,1.2fr) minmax(0,1fr)}.heroCopy{padding:65px 15px 100px 28px}.heroCopy h1{font-size:clamp(60px,10.6vw,125px)}}
+@media(max-width:720px){.hero{display:block;min-height:0;padding-bottom:65px}.heroCopy{padding:58px 22px 30px}.heroCopy h1{font-size:clamp(56px,17vw,122px);margin:18px 0 22px}.heroArtwork{width:auto;height:auto;min-height:0;aspect-ratio:4/5;margin:0 22px 18px;border:1px solid #6d3a55}.photoMark{bottom:14px;right:14px}.photoSection{padding:65px 22px}.photoSectionHead{display:block}.photoSectionHead h2{font-size:clamp(42px,9vw,60px)}}

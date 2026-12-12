@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import PortraitGallery from "./PortraitGallery";
 import styles from "./madam3.module.css";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "MADAM3 | Music, Identity & Press",
   description: "MADAM3 official recording artist page. Listen to Need M3, follow her music, and discover Madame's editorial and performance world.",
-  openGraph: { title: "MADAM3 | Music & Identity", description: "Music. Personality. Presence. Discover MADAM3 and Need M3.", type: "website" },
+  openGraph: { title: "MADAM3 | Music & Identity", description: "Music. Personality. Presence. Discover MADAM3 and Need M3.", type: "website", images: [{ url: "https://tm-music-studio.netlify.app/madam3/photos/portrait-07.webp", width: 1024, height: 1536, alt: "MADAM3 editorial portrait" }] },
   robots: { index: true, follow: true }
 };
 
@@ -44,7 +46,7 @@ export default async function Madam3Page(): Promise<React.JSX.Element> {
     <main className={styles.page}>
       <nav className={styles.nav} aria-label="MADAM3 navigation">
         <a href="#top" className={styles.logo}>MADAM<span>3</span></a>
-        <div><a href="#music">Music</a><a href="#identity">The Artist</a><a href="/madam3/press">Press / EPK</a></div>
+        <div><a href="#music">Music</a><a href="#identity">The Artist</a><a href="#portraits">Portraits</a><a href="/madam3/press">Press / EPK</a></div>
         <a className={styles.listenNav} href={APPLE_ARTIST} target="_blank" rel="noreferrer">Listen ↗</a>
       </nav>
 
@@ -63,10 +65,9 @@ export default async function Madam3Page(): Promise<React.JSX.Element> {
             <a href="#identity" className={styles.textButton}>Meet MADAM3 ↓</a><a href="/madam3/press" className={styles.pressButton}>Press / EPK ↗</a>
           </div>
         </div>
-        <div className={styles.heroArtwork} aria-label="MADAM3 artist identity artwork">
-          <span className={styles.artOutline}>M3</span>
-          <span className={styles.artStamp}>RECORDING ARTIST</span>
-          <span className={styles.artSub}>AN ORIGINAL WORLD<br />IN DEVELOPMENT</span>
+        <div className={styles.heroArtwork}>
+          <Image className={styles.heroPhoto} src="/madam3/photos/portrait-07.webp" alt="MADAM3 facing the camera in a cowboy hat, brown fur-style jacket and leather dress" fill sizes="(max-width: 720px) 100vw, 46vw" priority unoptimized />
+          <span className={styles.photoMark}>MADAM3 / EDITORIAL</span>
         </div>
         <div className={styles.heroFoot}><span>MUSIC / STYLE / PERSONALITY</span><span>OUT THE CITY · ARTIST DEVELOPMENT</span></div>
       </section>
@@ -99,9 +100,15 @@ export default async function Madam3Page(): Promise<React.JSX.Element> {
         <div className={styles.identityCopy}>
           <h3>MADAM3 is the recording name.<br /><em>Madame is the presence.</em></h3>
           <p>MADAM3 is a recording artist creating a visual and musical identity of her own. Her music-facing presence and Madame&apos;s hosting personality share a clear point of view: bold, expressive, and unapologetically individual.</p>
-          <p>Her visual world is developing through editorial pink, black, high-contrast portraits and confident styling. Her original imagery and biography will be finalized with artist approval.</p>
+          <p>Her visual world brings editorial pink and black together with Western styling, rich brown textures and direct-flash portraits. Explore her artist-supplied photo collection below.</p>
           <div className={styles.identityTags}><span>HIP-HOP / RAP</span><span>RECORDING ARTIST</span><span>HOST / ENTERTAINER</span></div>
         </div>
+      </section>
+
+      <section className={styles.photoSection} id="portraits">
+        <div className={styles.photoSectionHead}><div><span className={styles.eyebrow}>THE VISUAL WORLD / EDITORIAL</span><h2>IN FRAME.<br /><em>IN CHARACTER.</em></h2></div><p>Western silhouettes. Direct flash. Polaroid moments. A selection from MADAM3’s artist photo collection.</p></div>
+        <PortraitGallery compact />
+        <a href="/madam3/press#portraits" className={styles.photoCollectionLink}>View the complete portrait collection ↗</a>
       </section>
 
       <section className={styles.memphis}>
