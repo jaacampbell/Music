@@ -243,7 +243,7 @@ export default function ArtistOsPage(): React.JSX.Element {
   );
   const scheduledItems = useMemo(
     () => pipelineItems
-      .filter((item) => item.scheduled_for && item.status !== "published")
+      .filter((item) => item.scheduled_for && item.status === "scheduled")
       .sort((a, b) => new Date(a.scheduled_for ?? "").getTime() - new Date(b.scheduled_for ?? "").getTime()),
     [pipelineItems]
   );
@@ -828,16 +828,16 @@ export default function ArtistOsPage(): React.JSX.Element {
                   <span>{activeCampaign?.phase?.replace("-", " ") ?? "planning"}</span>
                 </div>
                 <h2>{activeTitle}</h2>
-                <p>{activeCampaign?.goal || activeProject?.brief || "Connect the music, campaign, content, links, and tasks around one active release."}</p>
+                <p>{brand?.slug === "madam3" ? "Already released November 26, 2025. Expand the catalog, build a commercial rollout, and document ownership before new licensing deals." : (activeCampaign?.goal || activeProject?.brief || "Connect the music, campaign, content, links, and tasks around one active release.")}</p>
 
                 <div className={styles.releaseNumbers}>
                   <div><strong>{brand?.slug === "madam3" ? "2025" : (countdown !== null && countdown >= 0 ? countdown : "—")}</strong><span>{brand?.slug === "madam3" ? "EXISTING CATALOG" : "DAYS TO RELEASE"}</span></div>
-                  <div><strong>{releaseProgress}%</strong><span>READY</span></div>
+                  <div><strong>{releaseProgress}%</strong><span>{brand?.slug === "madam3" ? "DOCUMENTED" : "READY"}</span></div>
                   <div><strong>{pipelineItems.filter((item) => item.campaign_id === activeCampaign?.id).length}</strong><span>CONTENT PIECES</span></div>
                 </div>
 
                 <div className={styles.progressBlock}>
-                  <div><span>Release readiness</span><strong>{releaseProgress}%</strong></div>
+                  <div><span>{brand?.slug === "madam3" ? "Existing catalog documentation" : "Release readiness"}</span><strong>{releaseProgress}%</strong></div>
                   <div className={styles.progressTrack}><span style={{ width: Math.max(2, releaseProgress) + "%" }} /></div>
                 </div>
 
