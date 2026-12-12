@@ -824,14 +824,14 @@ export default function ArtistOsPage(): React.JSX.Element {
               </div>
               <div className={styles.releaseHeroBody}>
                 <div className={styles.releaseMetaLine}>
-                  <span>{activeRelease ? "CURRENT RELEASE" : "START HERE"}</span>
+                  <span>{brand?.slug === "madam3" ? "CATALOG / OUT NOW" : (activeRelease ? "CURRENT RELEASE" : "START HERE")}</span>
                   <span>{activeCampaign?.phase?.replace("-", " ") ?? "planning"}</span>
                 </div>
                 <h2>{activeTitle}</h2>
                 <p>{activeCampaign?.goal || activeProject?.brief || "Connect the music, campaign, content, links, and tasks around one active release."}</p>
 
                 <div className={styles.releaseNumbers}>
-                  <div><strong>{countdown !== null && countdown >= 0 ? countdown : "—"}</strong><span>DAYS TO RELEASE</span></div>
+                  <div><strong>{brand?.slug === "madam3" ? "2025" : (countdown !== null && countdown >= 0 ? countdown : "—")}</strong><span>{brand?.slug === "madam3" ? "EXISTING CATALOG" : "DAYS TO RELEASE"}</span></div>
                   <div><strong>{releaseProgress}%</strong><span>READY</span></div>
                   <div><strong>{pipelineItems.filter((item) => item.campaign_id === activeCampaign?.id).length}</strong><span>CONTENT PIECES</span></div>
                 </div>
@@ -842,7 +842,7 @@ export default function ArtistOsPage(): React.JSX.Element {
                 </div>
 
                 <div className={styles.heroActions}>
-                  <button onClick={() => setSection("releases")}>Continue release</button>
+                  <button onClick={() => setSection(brand?.slug === "madam3" ? "release-engine" : "releases")}>{brand?.slug === "madam3" ? "Open release engine" : "Continue release"}</button>
                   <button className={styles.secondaryButton} onClick={() => setSection("campaigns")}>View campaign</button>
                 </div>
               </div>
@@ -969,7 +969,8 @@ export default function ArtistOsPage(): React.JSX.Element {
         {section === "release-engine" && <ReleaseEngine brand={brand} />}
         {section === "publicity" && <PublicityDesk brand={brand} />}
 
-        {section === "releases" && (
+        {section === "releases" && brand?.slug === "madam3" && <ReleaseEngine brand={brand} />}
+        {section === "releases" && brand?.slug !== "madam3" && (
           <div className={styles.page}>
             <section className={styles.pageIntro}>
               <span className={styles.eyebrow}>RELEASE</span>

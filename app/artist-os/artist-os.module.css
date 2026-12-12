@@ -1471,3 +1471,25 @@
   .campaignVisual { min-height: 150px; }
   .releaseCard { grid-template-columns: 66px 1fr auto; }
 }
+
+/* Multi-artist management navigation and MADAM3 private home */
+.artistSwitcherMenu{position:absolute;top:62px;left:18px;z-index:100;width:min(330px,calc(100vw - 32px));padding:9px;background:#16121a;border:1px solid color-mix(in srgb,var(--era-accent) 45%,#393039);border-radius:16px;box-shadow:0 22px 80px rgba(0,0,0,.6)}
+.artistSwitcherMenu button{width:100%;display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:11px;text-align:left;border:1px solid transparent;border-radius:11px;background:transparent;color:#f6eef3;padding:11px;cursor:pointer}
+.artistSwitcherMenu button:hover,.artistSwitcherMenu .artistMenuActive{background:color-mix(in srgb,var(--era-accent) 16%,#231821);border-color:color-mix(in srgb,var(--era-accent) 35%,transparent)}
+.artistMenuAvatar{display:grid;place-items:center;width:39px;height:39px;border-radius:50%;background:color-mix(in srgb,var(--era-accent) 45%,#322034);font-size:16px;font-weight:900}
+.artistSwitcherMenu button span:nth-child(2){display:grid;gap:4px}
+.artistSwitcherMenu strong{font-size:12px;font-weight:900}
+.artistSwitcherMenu small{font-size:10px;color:#b7a8b5}
+.artistSwitcherMenu b{color:var(--era-accent);font-size:13px}
+.madamIdentityStrip{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:17px;align-items:center;padding:18px 22px;margin:0 0 20px;background:linear-gradient(115deg,color-mix(in srgb,var(--era-accent) 17%,#1b111b),#161219);border:1px solid color-mix(in srgb,var(--era-accent) 45%,transparent);border-radius:17px}
+.madamIdentityStrip>div:not(.madamActions){display:grid;gap:6px}
+.madamIdentityStrip>div>span{font-size:9px;color:#d5a1c3;letter-spacing:.12em;font-weight:900}
+.madamIdentityStrip>div>strong{font-size:22px;color:#fceaf3;letter-spacing:-.03em}
+.madamIdentityStrip small{font-size:10px;color:#ad9bad;line-height:1.6}
+.madamActions{display:grid;gap:5px}
+.madamActions button,.madamActions a{padding:7px 10px;border:1px solid #644359;border-radius:8px;color:#efbdd8;background:#301f2d;text-decoration:none;text-align:center;font-size:10px;font-weight:750;cursor:pointer;white-space:nowrap}
+.madamActions button:hover,.madamActions a:hover{background:#57334e}
+.workspaceAvatar{background:linear-gradient(145deg,#efc5de,color-mix(in srgb,var(--era-accent) 80%,#333))!important}
+.mobileBrand{background:transparent;border:0;text-align:left;color:#f7edf2;cursor:pointer;padding:4px}
+@media (max-width:1240px){.madamIdentityStrip{grid-template-columns:repeat(2,minmax(0,1fr))}.madamActions{grid-template-columns:repeat(3,minmax(0,1fr));grid-column:1/-1}.artistSwitcherMenu{left:0}}
+@media (max-width:720px){.artistSwitcherMenu{left:12px;top:52px}.madamIdentityStrip{grid-template-columns:1fr 1fr;padding:15px;gap:12px}.madamIdentityStrip>div>strong{font-size:18px}.madamIdentityStrip>div>small{font-size:9px}.madamActions{grid-template-columns:1fr 1fr;gap:8px}.madamActions a{grid-column:1/-1}}
