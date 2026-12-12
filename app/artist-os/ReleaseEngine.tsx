@@ -56,7 +56,7 @@ function asChecklist(metadata: ReleaseMetadata): Record<string, boolean> {
 export default function ReleaseEngine({ brand }: { brand: ArtistBrandRow | null }): React.JSX.Element {
   const [rows, setRows] = useState<ReleasePlan[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [tab, setTab] = useState<"overview" | "rights" | "distribution" | "publicity">("overview");
+  const [tab, setTab] = useState<"overview" | "rights" | "distribution" | "publicity" | "results">("overview");
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
   const [newTitle, setNewTitle] = useState("");
@@ -183,6 +183,13 @@ export default function ReleaseEngine({ brand }: { brand: ArtistBrandRow | null 
         body: values
       });
       await reload(selected.id);
+      if (brand) {
+        await supabaseRest("artist_activity", {
+          method: "POST",
+          body: { brand_id: brand.id, user_id: selected.user_id, entity_type: "release", entity_id: selected.id,
+            action: "updated", summary: success, metadata: { updated_fields: Object.keys(values), source: "artist_release_engine" } }
+        }).catch(() => undefined);
+      }
       setNotice(success);
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "Could not save release.");
@@ -199,8 +206,8 @@ export default function ReleaseEngine({ brand }: { brand: ArtistBrandRow | null 
         return;
       }
     }
-    if (next === "released" && selected.status !== "released") {
-      setNotice("An actual released status requires a verified distributor/store link. Record the confirmation in the distribution tab before changing status.");
+    if (next === "released" && selected.status !== "released" && (!field(distribution.store_url) || !field(distribution.delivery_reference) || checklist.distribution !== true)) {
+      setNotice("To mark an actual release, first record its verified store link, distributor receipt and confirmed delivery checklist item.");
       return;
     }
     void patchRelease({ status: next }, "Internal release stage updated; no distributor action was taken.");
@@ -294,12 +301,12 @@ export default function ReleaseEngine({ brand }: { brand: ArtistBrandRow | null 
                 <small>A completeness measure only; not a legal clearance or distribution approval.</small>
               </div>
               <div className={styles.tabs} role="tablist">
-                {(["overview","rights","distribution","publicity"] as const).map((name) => <button key={name} type="button" role="tab" aria-selected={tab === name} className={tab === name ? styles.activeTab : ""} onClick={() => setTab(name)}>{name === "publicity" ? "MISSY + rollout" : name}</button>)}
+                {(["overview","rights","distribution","publicity","results"] as const).map((name) => <button key={name} type="button" role="tab" aria-selected={tab === name} className={tab === name ? styles.activeTab : ""} onClick={() => setTab(name)}>{name === "publicity" ? "MISSY + rollout" : name}</button>)}
               </div>
               {tab === "overview" && (
                 <>
                   <div className={styles.stageRow}>
-                    {(["draft","planned","tentative","locked","scheduled","delayed"] as const).map((status) =>
+                    {(["draft","planned","tentative","locked","scheduled","released","delayed","cancelled"] as const).map((status) =>
                       <button key={status} type="button" onClick={() => updateStage(status)} disabled={busy || selected.status === status} className={selected.status === status ? styles.activeStage : ""}>{status}</button>
                     )}
                   </div>
@@ -337,6 +344,13 @@ export default function ReleaseEngine({ brand }: { brand: ArtistBrandRow | null 
                   </div>
                   <button className={styles.primary} disabled={busy}>Save metadata</button>
                 </form>
+              )}
+              {tab === "results" && (
+                <div className={styles.rollout}>
+                  <article><span>LISTENER GROWTH</span><h3>Audience & analytics</h3><p>Measure actual platform followers, song discoveries, play counts and click-throughs. No estimated streams or fictitious metrics.</p><a href="/artist-os?artist=madam3&section=analytics">Open Artist OS analytics ↗</a></article>
+                  <article><span>CAMPAIGN OUTPUT</span><h3>Content & engagement</h3><p>Review the posting calendar, approve recuts, and track publication with links to verified live media only.</p><a href="/artist-os?artist=madam3&section=content">Open content pipeline ↗</a></article>
+                  <article><span>PRESS & BOOKING</span><h3>MISSY results</h3><p>Track confirmed interviews, earned coverage, partner introductions and real booking inquiries with source evidence.</p><a href="/artist-os?artist=madam3&section=publicity">Open MISSY results ↗</a></article>
+                </div>
               )}
               {tab === "publicity" && (
                 <div className={styles.rollout}>
