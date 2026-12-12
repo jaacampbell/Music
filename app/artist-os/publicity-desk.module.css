@@ -45,3 +45,8 @@
 .empty h2{color:#f6e9f3}
 @media(max-width:980px){.addForm{grid-template-columns:repeat(2,minmax(0,1fr))}.addForm button{grid-column:1/-1}}
 @media(max-width:720px){.desk{padding:22px 14px 100px}.hero h1{font-size:36px}.hero .action{padding:10px;font-size:10px}.brief{grid-template-columns:repeat(2,minmax(0,1fr))}.columns{display:block}.targets{display:flex;overflow-x:auto;gap:9px;margin-bottom:12px}.sectionTitle{flex:0 0 70px}.target,.targetSelected{flex:0 0 200px}.details{padding:16px}.addForm,.editorRow{grid-template-columns:1fr}.addForm button{grid-column:auto}.trip{padding:19px}}
+
+.headerActions{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:9px}
+.headerActions a{border:1px solid #724960;padding:11px 13px;border-radius:10px;color:#f1bad7;text-decoration:none;font-size:11px;font-weight:850;white-space:nowrap}
+.headerActions a:hover{background:#382238}
+@media(max-width:720px){.headerActions{justify-content:flex-start}.headerActions a{font-size:9px;padding:10px}.headerActions button{font-size:9px}}
