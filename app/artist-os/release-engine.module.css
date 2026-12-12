@@ -65,3 +65,8 @@
 .empty p{font-size:13px;color:#a5a0ab}
 @media(max-width:1050px){.newForm{grid-template-columns:repeat(2,minmax(0,1fr))}.newForm button{grid-column:1/-1}.rollout{grid-template-columns:1fr}}
 @media(max-width:720px){.engine{padding:22px 13px 100px}.heading{align-items:start}.heading h1{font-size:32px}.heading>button{white-space:nowrap;font-size:10px;padding:10px}.columns{display:flex;flex-direction:column}.releaseList{width:100%;display:flex;flex-direction:row;overflow-x:auto;align-items:stretch}.listHeader{min-width:115px}.releaseCard,.selectedRelease{flex:0 0 190px}.listFooter{display:none}.editor{width:100%;padding:16px;min-height:440px}.two,.checklist{grid-template-columns:1fr}.newForm{grid-template-columns:1fr}.newForm button{grid-column:auto}.stageRow button{font-size:9px}.releaseTop h2{font-size:24px}}
+
+.songHandoff{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:15px 0;padding:12px 15px;border:1px solid #66435d;background:linear-gradient(120deg,#392333,#1c1720);border-radius:12px}
+.songHandoff a,.songHandoff button{display:inline-block;border:1px solid #b66b94;padding:10px 13px;border-radius:9px;background:#492b42;color:#ffd2e7;text-decoration:none;font-weight:800;font-size:11px;cursor:pointer}
+.songHandoff button:disabled{opacity:.5;cursor:not-allowed}
+.songHandoff small{font-size:10px;color:#c1abb9;max-width:400px;line-height:1.5}
