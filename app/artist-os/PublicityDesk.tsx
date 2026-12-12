@@ -142,7 +142,7 @@ export default function PublicityDesk({ brand }: { brand: ArtistBrandRow | null 
     <div className={styles.desk}>
       <header className={styles.hero}>
         <div><span className={styles.eyebrow}>OUT THE CITY / ARTIST PUBLICITY</span><h1>MISSY <em>/ Press Desk</em></h1><p>{brand.stylized_name} · Official internal publicity lead. Research, relationships and verifiable results.</p></div>
-        <button className={styles.action} onClick={() => setAddOpen((value) => !value)}>+ Add outlet</button>
+        <div className={styles.headerActions}>{brand.slug === "madam3" && <><a href="/madam3/press" target="_blank" rel="noreferrer">Public EPK ↗</a><a href="https://app.netlify.com/projects/tm-music-studio/forms" target="_blank" rel="noreferrer">Form inbox ↗</a></>}<button className={styles.action} onClick={() => setAddOpen((value) => !value)}>+ Add outlet</button></div>
       </header>
       {status && <div className={styles.notice} role="status">{status}</div>}
       {!desk ? (
