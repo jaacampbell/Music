@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
+import PortraitGallery from "../PortraitGallery";
 import styles from "./press.module.css";
 import PressInquiryForm from "./PressInquiryForm";
 import { PressActions } from "./PressActions";
@@ -8,7 +10,7 @@ export const metadata: Metadata = {
   title: "MADAM3 | Press & Electronic Press Kit",
   description: "Official MADAM3 electronic press kit: artist biography, verified releases, interview angles and press/appearance inquiries coordinated by MISSY.",
   alternates: { canonical: "/madam3/press" },
-  openGraph: { title: "MADAM3 — Electronic Press Kit", description: "Music. Personality. Presence. Press and booking inquiries.", type: "website" },
+  openGraph: { title: "MADAM3 — Electronic Press Kit", description: "Music. Personality. Presence. Press and booking inquiries.", type: "website", images: [{ url: "https://tm-music-studio.netlify.app/madam3/photos/portrait-08.webp", width: 1024, height: 1536, alt: "MADAM3 press portrait" }] },
   robots: { index: true, follow: true }
 };
 
@@ -59,7 +61,7 @@ export default function Madam3PressPage(): React.JSX.Element {
           <p className={styles.heroDescription}>A distinct voice in independent hip-hop/rap, building a public identity across music, hosting and editorial culture.</p>
           <PressActions shortBio={shortBio} />
         </div>
-        <div className={styles.heroGraphic} aria-hidden="true"><div className={styles.graphicRing}><span>3</span></div><small>PUBLICITY / MISSY</small></div>
+        <div className={styles.heroGraphic}><Image className={styles.heroPortrait} src="/madam3/photos/portrait-08.webp" alt="MADAM3 in a Western-inspired editorial portrait, wearing a cowboy hat and brown leather dress" fill sizes="(max-width: 720px) 100vw, 40vw" priority unoptimized /><small>PUBLICITY / MISSY</small></div>
         <div className={styles.heroBottom}><span>MUSIC · IDENTITY · PERSONALITY</span><span>PUBLICITY DESK / OUT THE CITY</span></div>
       </section>
 
@@ -97,13 +99,19 @@ export default function Madam3PressPage(): React.JSX.Element {
       </section>
 
       <section className={styles.assets} id="assets">
-        <div className={styles.assetsTitle}><span className={styles.sectionNumber}>03 / MEDIA RESOURCES</span><h2>THE<br /><i>PRESS DESK.</i></h2><p>No fabricated campaign photos or impersonated press clippings. Editorial photographs and original artwork are supplied only after clearance.</p></div>
+        <div className={styles.assetsTitle}><span className={styles.sectionNumber}>03 / MEDIA RESOURCES</span><h2>THE<br /><i>PRESS DESK.</i></h2><p>Explore MADAM3’s artist-supplied editorial portraits. Contact MISSY for publication-ready originals, photographer credit and usage permission.</p></div>
         <div className={styles.assetGrid}>
-          <article className={styles.assetHero}><div className={styles.placeholderArt} aria-hidden="true">M<span>3</span></div><div><span>PHOTOGRAPHY</span><h3>Original press portraits</h3><p>High-resolution approved photos requested from the artist. Contact MISSY for usable files, captions and image credit.</p><a href="#inquiries">Request press images ↗</a></div></article>
+          <article className={styles.assetHero}><div className={styles.assetPortrait}><Image src="/madam3/photos/portrait-02.webp" alt="Full-length MADAM3 portrait in brown leather and white Western boots" fill sizes="(max-width: 720px) 100vw, 40vw" unoptimized /></div><div><span>PHOTOGRAPHY / ARTIST-SUPPLIED</span><h3>Editorial portraits</h3><p>Ten artist-supplied photographs, including full-length portraits, close-ups and Polaroid frames. Preview the collection below and request publication-ready files and photographer credit through MISSY.</p><a href="#portraits">Explore the photographs ↓</a><a href="#inquiries">Request press images ↗</a></div></article>
           <article><span>ARTWORK</span><h3>Official single artwork</h3><p>Cover artwork can be viewed on Apple Music. Original downloadable files are pending rights and source approval.</p><a href={catalog[0].url} target="_blank" rel="noreferrer">View official release ↗</a></article>
-          <article><span>ONE-SHEET</span><h3>Shareable electronic press kit</h3><p>Download the two-page electronic press kit, or print this press page for a current one-sheet.</p><a href="/madam3/MADAM3-EPK.pdf" download>Download PDF EPK ↓</a><a href="#top">Open EPK controls ↑</a></article>
+          <article><span>ONE-SHEET</span><h3>Shareable electronic press kit</h3><p>Download the updated two-page electronic press kit with artist photography, music links and publicity contact information.</p><a href="/madam3/MADAM3-EPK.pdf" download>Download PDF EPK ↓</a><a href="#top">Open EPK controls ↑</a></article>
           <article><span>EDITORIAL COPY</span><h3>Verified bio & media angles</h3><p>Copy the approved working introduction above and request artist confirmation before publication or syndication.</p><a href="#bio">Review biography ↗</a></article>
         </div>
+      </section>
+
+      <section className={styles.photoCollection} id="portraits">
+        <div className={styles.photoCollectionHead}><div><span className={styles.sectionNumber}>EDITORIAL / ARTIST PHOTOGRAPHS</span><h2>THE<br /><i>COLLECTION.</i></h2></div><p>Ten portraits provided for the artist’s website and EPK. Photography credit and publication/reuse permissions are available on request through MISSY.</p></div>
+        <PortraitGallery />
+        <a className={styles.galleryRequest} href="#inquiries">Request media assets and photo credit ↗</a>
       </section>
 
       <section className={styles.interviews} id="interviews">

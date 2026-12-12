@@ -1,0 +1,12 @@
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:start}
+.figure{margin:0;min-width:0}
+.frame{position:relative;aspect-ratio:2/3;overflow:hidden;background:#1b131c;border:1px solid #654459}
+.frame img{width:100%;height:100%;display:block;object-fit:cover;object-position:center}
+.polaroid{padding:8px;background:#f6f0f3}
+.polaroid img{object-fit:contain}
+.figure figcaption{display:grid;gap:6px;padding:12px 0 5px;color:#f5dce9}
+.figure figcaption span{font-size:9px;letter-spacing:.14em;color:#cf8fb1;font-weight:800}
+.figure figcaption strong{font-size:13px;letter-spacing:-.02em}
+@media(max-width:1000px){.gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.compact{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.gallery,.compact{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.figure figcaption span{font-size:8px}.figure figcaption strong{font-size:12px}}
+@media print{.gallery{display:none!important}}
