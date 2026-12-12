@@ -24,10 +24,14 @@ import type {
   ArtistWorkspaceRow
 } from "@/lib/artist-os/types";
 import styles from "./artist-os.module.css";
+import ReleaseEngine from "./ReleaseEngine";
+import PublicityDesk from "./PublicityDesk";
 
 type Section =
   | "command"
   | "releases"
+  | "release-engine"
+  | "publicity"
   | "content"
   | "calendar"
   | "campaigns"
@@ -52,6 +56,8 @@ type QuickCreateAction =
 const NAV: Array<{ id: Section; label: string; icon: string; group?: string }> = [
   { id: "command", label: "Command Center", icon: "⌂" },
   { id: "releases", label: "Releases", icon: "♫" },
+  { id: "release-engine", label: "Release Engine", icon: "◎" },
+  { id: "publicity", label: "MISSY / Publicity", icon: "✦" },
   { id: "content", label: "Content", icon: "▣" },
   { id: "calendar", label: "Calendar", icon: "▦" },
   { id: "campaigns", label: "Campaigns", icon: "◎" },
@@ -170,6 +176,8 @@ function withinDays(value: string | null, days: number): boolean {
 export default function ArtistOsPage(): React.JSX.Element {
   const [section, setSection] = useState<Section>("command");
   const [brand, setBrand] = useState<ArtistBrandRow | null>(null);
+  const [brands, setBrands] = useState<ArtistBrandRow[]>([]);
+  const [brandMenuOpen, setBrandMenuOpen] = useState(false);
   const [campaigns, setCampaigns] = useState<ArtistCampaignRow[]>([]);
   const [tasks, setTasks] = useState<ArtistTaskRow[]>([]);
   const [contentItems, setContentItems] = useState<ArtistContentRow[]>([]);
@@ -235,15 +243,15 @@ export default function ArtistOsPage(): React.JSX.Element {
   );
   const scheduledItems = useMemo(
     () => pipelineItems
-      .filter((item) => item.scheduled_for && item.status !== "published")
+      .filter((item) => item.scheduled_for && item.status === "scheduled")
       .sort((a, b) => new Date(a.scheduled_for ?? "").getTime() - new Date(b.scheduled_for ?? "").getTime()),
     [pipelineItems]
   );
 
-  const activeTitle = activeRelease?.release_title || activeProject?.title || activeCampaign?.title || "Your next release";
+  const activeTitle = brand?.slug === "madam3" ? "Need M3" : (activeRelease?.release_title || activeProject?.title || activeCampaign?.title || "Your next release");
   const countdown = daysUntil(activeRelease?.release_date ?? null);
   const releaseProgress = activeProject?.readiness ?? checklistProgress(activeRelease?.checklist);
-  const accent = safeAccent(activeRelease);
+  const accent = brand?.slug === "madam3" ? "#D85E9D" : safeAccent(activeRelease);
   const shellStyle = { "--era-accent": accent } as CSSProperties;
   const artUrl = activeRelease?.artwork_path?.startsWith("http") ? activeRelease.artwork_path : null;
 
@@ -294,7 +302,7 @@ export default function ArtistOsPage(): React.JSX.Element {
   }
 
   async function loadData(activeBrand: ArtistBrandRow): Promise<void> {
-    const [campaignRows, taskRows, contentRows, linkRows, messageRows, activityRows, projectRows, releaseRows, assetRows] = await Promise.all([
+    const [campaignRows, taskRows, contentRows, linkRows, messageRows, activityRows, projectRows, releaseRows, assetRows, scheduleRows] = await Promise.all([
       supabaseRest<ArtistCampaignRow[]>("artist_campaigns", { query: "select=*&brand_id=eq." + activeBrand.id + "&order=updated_at.desc" }),
       supabaseRest<ArtistTaskRow[]>("artist_tasks", { query: "select=*&brand_id=eq." + activeBrand.id + "&order=created_at.desc" }),
       supabaseRest<ArtistContentRow[]>("artist_content_items", { query: "select=*&brand_id=eq." + activeBrand.id + "&order=scheduled_for.asc.nullslast" }),
@@ -303,7 +311,8 @@ export default function ArtistOsPage(): React.JSX.Element {
       supabaseRest<ArtistActivityRow[]>("artist_activity", { query: "select=*&brand_id=eq." + activeBrand.id + "&order=created_at.desc&limit=40" }),
       supabaseRest<MusicProjectRow[]>("music_projects", { query: "select=*&order=updated_at.desc&limit=80" }),
       supabaseRest<MusicReleaseRow[]>("music_releases", { query: "select=*&order=release_date.asc.nullslast&limit=80" }),
-      supabaseRest<MusicAssetRow[]>("music_assets", { query: "select=*&order=created_at.desc&limit=100" })
+      supabaseRest<MusicAssetRow[]>("music_assets", { query: "select=*&order=created_at.desc&limit=100" }),
+      supabaseRest<Array<{ music_project_id: string | null }>>("artist_release_schedule", { query: "select=music_project_id&brand_id=eq." + activeBrand.id })
     ]);
     setCampaigns(campaignRows);
     setTasks(taskRows);
@@ -311,9 +320,12 @@ export default function ArtistOsPage(): React.JSX.Element {
     setLinks(linkRows);
     setMessages(messageRows);
     setActivity(activityRows);
-    setProjects(projectRows);
-    setReleases(releaseRows);
-    setAssets(assetRows);
+    // Related production files may be shown only when the song is linked to this artist.
+    const ids = new Set(scheduleRows.map((item) => item.music_project_id).filter((id): id is string => Boolean(id)));
+    const legacyPrimary = activeBrand.slug === "jocyn";
+    setProjects(legacyPrimary ? projectRows : projectRows.filter((item) => ids.has(item.id)));
+    setReleases(legacyPrimary ? releaseRows : releaseRows.filter((item) => ids.has(item.project_id)));
+    setAssets(legacyPrimary ? assetRows : assetRows.filter((item) => ids.has(item.project_id)));
   }
 
   useEffect(() => {
@@ -359,7 +371,7 @@ export default function ArtistOsPage(): React.JSX.Element {
       if (!activeWorkspace) throw new Error("Artist workspace could not be created.");
 
       let brands = await supabaseRest<ArtistBrandRow[]>("artist_brands", {
-        query: "select=*&workspace_id=eq." + activeWorkspace.id + "&order=created_at.asc&limit=1"
+        query: "select=*&workspace_id=eq." + activeWorkspace.id + "&order=created_at.asc"
       });
 
       if (!brands.length) {
@@ -381,7 +393,12 @@ export default function ArtistOsPage(): React.JSX.Element {
         });
       }
 
-      const activeBrand = brands[0];
+      setBrands(brands);
+      const params = new URLSearchParams(window.location.search);
+      const requestedArtist = params.get("artist");
+      const activeBrand = brands.find((item) => item.slug === requestedArtist || item.id === requestedArtist) ?? brands.find((item) => item.slug === "jocyn") ?? brands[0];
+      const initialSection = params.get("section");
+      if (initialSection && NAV.some((item) => item.id === initialSection)) setSection(initialSection as Section);
       if (!activeBrand) throw new Error("Artist profile could not be created.");
       setBrand(activeBrand);
       setBrandDraft({
@@ -400,6 +417,22 @@ export default function ArtistOsPage(): React.JSX.Element {
   async function refresh(): Promise<void> {
     if (!brand) return;
     await loadData(brand);
+  }
+
+  async function selectArtist(next: ArtistBrandRow): Promise<void> {
+    if (next.id === brand?.id) { setBrandMenuOpen(false); return; }
+    setBusy(true);
+    setBrandMenuOpen(false);
+    setBrand(next);
+    setBrandDraft({ bio: next.bio, audience: next.audience, voice: next.voice, visual_direction: next.visual_direction });
+    setSection("command");
+    const url = new URL(window.location.href);
+    url.searchParams.set("artist", next.slug);
+    url.searchParams.delete("section");
+    window.history.replaceState(null, "", url.pathname + url.search);
+    try { await loadData(next); setStatus(next.stylized_name + " workspace connected."); }
+    catch (error) { setStatus(error instanceof Error ? error.message : "Unable to load artist."); }
+    finally { setBusy(false); }
   }
 
   async function addTask(event: FormEvent): Promise<void> {
@@ -635,7 +668,7 @@ export default function ArtistOsPage(): React.JSX.Element {
     setCreateOpen(false);
     if (action === "post" || action === "caption" || action === "series") setSection("content");
     if (action === "campaign") setSection("campaigns");
-    if (action === "release") setSection("releases");
+    if (action === "release") setSection("release-engine");
     if (action === "ideas") setSection("ideas");
     if (action === "media") setSection("media");
     if (action === "link") setSection("hub");
@@ -676,6 +709,8 @@ export default function ArtistOsPage(): React.JSX.Element {
     { label: "Go to Command Center", section: "command" as Section },
     { label: "Create post", section: "content" as Section },
     { label: "Open current release", section: "releases" as Section },
+    { label: "Manage releases and rights", section: "release-engine" as Section },
+    { label: "Open MISSY publicity desk", section: "publicity" as Section },
     { label: "Schedule content", section: "calendar" as Section },
     { label: "Capture idea", section: "ideas" as Section },
     { label: "Find media", section: "media" as Section },
@@ -687,7 +722,7 @@ export default function ArtistOsPage(): React.JSX.Element {
   return (
     <main className={styles.shell} style={shellStyle}>
       <aside className={styles.sidebar}>
-        <button className={styles.workspaceSwitcher} onClick={() => setSection("command")}>
+        <button type="button" className={styles.workspaceSwitcher} onClick={() => setBrandMenuOpen((value) => !value)} aria-expanded={brandMenuOpen} aria-label="Select artist workspace">
           <span className={styles.workspaceAvatar}>{brand?.stylized_name?.slice(0, 1) || "J"}</span>
           <span className={styles.workspaceCopy}>
             <strong>{brand?.stylized_name || "JO₵YN"}</strong>
@@ -723,7 +758,8 @@ export default function ArtistOsPage(): React.JSX.Element {
 
       <section className={styles.workspace}>
         <header className={styles.topbar}>
-          <div className={styles.mobileBrand}><strong>{brand?.stylized_name || "JO₵YN"}</strong><span>Artist OS</span></div>
+          <button type="button" className={styles.mobileBrand} onClick={() => setBrandMenuOpen((value) => !value)} aria-label="Change artist"><strong>{brand?.stylized_name || "JO₵YN"} ⌄</strong><span>Artist OS · Switch artist</span></button>
+          {brandMenuOpen && <div className={styles.artistSwitcherMenu} role="group" aria-label="Artist workspaces">{brands.map((item) => <button key={item.id} type="button" className={item.id === brand?.id ? styles.artistMenuActive : ""} onClick={() => void selectArtist(item)}><span className={styles.artistMenuAvatar}>{item.stylized_name.slice(0, 1)}</span><span><strong>{item.stylized_name}</strong><small>{item.slug === "madam3" ? "Managed talent · MISSY PR" : "Recording artist"}</small></span>{item.id === brand?.id && <b>✓</b>}</button>)}</div>}
           <div className={styles.topSearch} onClick={() => setCommandOpen(true)} role="button" tabIndex={0}>
             <span>⌕</span>
             <span>Search or jump anywhere</span>
@@ -754,6 +790,14 @@ export default function ArtistOsPage(): React.JSX.Element {
               </div>
             </section>
 
+            {brand?.slug === "madam3" && (
+              <section className={styles.madamIdentityStrip}>
+                <div><span>RECORDING IDENTITY</span><strong>MADAM3</strong><small>Madame · entertainer / host · Artist management onboarding</small></div>
+                <div><span>CATALOG</span><strong>Need M3</strong><small>Single · November 26, 2025 · available now</small></div>
+                <div><span>PUBLICITY LEAD</span><strong>MISSY</strong><small>Memphis · Dec 30 – Jan 2 · outreach in preparation</small></div>
+                <div className={styles.madamActions}><button type="button" onClick={() => setSection("release-engine")}>Release Engine ↗</button><button type="button" onClick={() => setSection("publicity")}>MISSY Desk ↗</button><Link href="/madam3">Public page ↗</Link></div>
+              </section>
+            )}
             <form className={styles.aiOmnibox} onSubmit={(event) => { setAssistantOpen(true); void askArtistOs(event); }}>
               <span className={styles.aiSpark}>✦</span>
               <textarea
@@ -780,25 +824,25 @@ export default function ArtistOsPage(): React.JSX.Element {
               </div>
               <div className={styles.releaseHeroBody}>
                 <div className={styles.releaseMetaLine}>
-                  <span>{activeRelease ? "CURRENT RELEASE" : "START HERE"}</span>
+                  <span>{brand?.slug === "madam3" ? "CATALOG / OUT NOW" : (activeRelease ? "CURRENT RELEASE" : "START HERE")}</span>
                   <span>{activeCampaign?.phase?.replace("-", " ") ?? "planning"}</span>
                 </div>
                 <h2>{activeTitle}</h2>
-                <p>{activeCampaign?.goal || activeProject?.brief || "Connect the music, campaign, content, links, and tasks around one active release."}</p>
+                <p>{brand?.slug === "madam3" ? "Already released November 26, 2025. Expand the catalog, build a commercial rollout, and document ownership before new licensing deals." : (activeCampaign?.goal || activeProject?.brief || "Connect the music, campaign, content, links, and tasks around one active release.")}</p>
 
                 <div className={styles.releaseNumbers}>
-                  <div><strong>{countdown !== null && countdown >= 0 ? countdown : "—"}</strong><span>DAYS TO RELEASE</span></div>
-                  <div><strong>{releaseProgress}%</strong><span>READY</span></div>
+                  <div><strong>{brand?.slug === "madam3" ? "2025" : (countdown !== null && countdown >= 0 ? countdown : "—")}</strong><span>{brand?.slug === "madam3" ? "EXISTING CATALOG" : "DAYS TO RELEASE"}</span></div>
+                  <div><strong>{releaseProgress}%</strong><span>{brand?.slug === "madam3" ? "DOCUMENTED" : "READY"}</span></div>
                   <div><strong>{pipelineItems.filter((item) => item.campaign_id === activeCampaign?.id).length}</strong><span>CONTENT PIECES</span></div>
                 </div>
 
                 <div className={styles.progressBlock}>
-                  <div><span>Release readiness</span><strong>{releaseProgress}%</strong></div>
+                  <div><span>{brand?.slug === "madam3" ? "Existing catalog documentation" : "Release readiness"}</span><strong>{releaseProgress}%</strong></div>
                   <div className={styles.progressTrack}><span style={{ width: Math.max(2, releaseProgress) + "%" }} /></div>
                 </div>
 
                 <div className={styles.heroActions}>
-                  <button onClick={() => setSection("releases")}>Continue release</button>
+                  <button onClick={() => setSection(brand?.slug === "madam3" ? "release-engine" : "releases")}>{brand?.slug === "madam3" ? "Open release engine" : "Continue release"}</button>
                   <button className={styles.secondaryButton} onClick={() => setSection("campaigns")}>View campaign</button>
                 </div>
               </div>
@@ -922,7 +966,11 @@ export default function ArtistOsPage(): React.JSX.Element {
           </div>
         )}
 
-        {section === "releases" && (
+        {section === "release-engine" && <ReleaseEngine brand={brand} />}
+        {section === "publicity" && <PublicityDesk brand={brand} />}
+
+        {section === "releases" && brand?.slug === "madam3" && <ReleaseEngine brand={brand} />}
+        {section === "releases" && brand?.slug !== "madam3" && (
           <div className={styles.page}>
             <section className={styles.pageIntro}>
               <span className={styles.eyebrow}>RELEASE</span>
@@ -1215,7 +1263,7 @@ export default function ArtistOsPage(): React.JSX.Element {
           <div className={styles.hubEditorPage}>
             <header className={styles.hubEditorTop}>
               <div><span className={styles.eyebrow}>PRESENCE</span><h1>Artist Hub</h1><p>Your public artist world should feel like a mini official site, not a list of buttons.</p></div>
-              <div><Link href="/jocyn" target="_blank">Open live hub ↗</Link><button onClick={() => void saveBrand()}>Save changes</button></div>
+              <div><Link href={brand?.slug === "madam3" ? "/madam3" : "/jocyn"} target="_blank">Open artist page ↗</Link><button onClick={() => void saveBrand()}>Save changes</button></div>
             </header>
 
             <div className={styles.hubEditor}>
@@ -1227,8 +1275,8 @@ export default function ArtistOsPage(): React.JSX.Element {
               <section className={styles.hubCanvas}>
                 <div className={styles.previewToolbar}><span>LIVE PREVIEW</span><div><button>Desktop</button><button className={styles.activeFilter}>Mobile</button></div></div>
                 <div className={styles.phonePreview}>
-                  <div className={styles.publicHero}><span>{brand?.stylized_name || "JO₵YN"}</span><small>ARTIST / NEW ORLEANS</small></div>
-                  <div className={styles.publicRelease}><small>CURRENT RELEASE</small><strong>{activeTitle}</strong><span>{activeRelease?.release_date ? formatCompactDate(activeRelease.release_date) : "COMING SOON"}</span><button>LISTEN</button></div>
+                  <div className={styles.publicHero}><span>{brand?.stylized_name || "JO₵YN"}</span><small>{brand?.slug === "madam3" ? "RECORDING ARTIST / INDEPENDENT" : "ARTIST / NEW ORLEANS"}</small></div>
+                  <div className={styles.publicRelease}><small>{brand?.slug === "madam3" ? "AVAILABLE NOW" : "CURRENT RELEASE"}</small><strong>{activeTitle}</strong><span>{brand?.slug === "madam3" ? "NOV 26, 2025" : (activeRelease?.release_date ? formatCompactDate(activeRelease.release_date) : "COMING SOON")}</span><button onClick={() => { if (brand?.slug === "madam3") window.open("https://music.apple.com/us/artist/madam3/1855767348", "_blank", "noopener,noreferrer"); }}>LISTEN</button></div>
                   <div className={styles.publicLinks}>{visibleLinks.slice(0, 5).map((link) => <span key={link.id}>{link.label}<b>↗</b></span>)}</div>
                   <div className={styles.publicFooter}>{brand?.stylized_name || "JO₵YN"}</div>
                 </div>

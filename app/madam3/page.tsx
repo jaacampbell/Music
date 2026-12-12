@@ -1,0 +1,120 @@
+import type { Metadata } from "next";
+import styles from "./madam3.module.css";
+
+export const dynamic = "force-dynamic";
+export const metadata: Metadata = {
+  title: "MADAM3 | Music, Identity & Press",
+  description: "MADAM3 official recording artist page. Listen to Need M3, follow her music, and discover Madame's editorial and performance world.",
+  openGraph: { title: "MADAM3 | Music & Identity", description: "Music. Personality. Presence. Discover MADAM3 and Need M3.", type: "website" },
+  robots: { index: true, follow: true }
+};
+
+const APPLE_ARTIST = "https://music.apple.com/us/artist/madam3/1855767348";
+const NEED_M3 = "https://music.apple.com/us/album/need-m3-feat-dont-play-with-me-popset-single/1855767570";
+
+interface PublicLink { id: string; label: string; url: string; kind: string; position: number }
+async function getPublicLinks(): Promise<PublicLink[]> {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/$/, "");
+  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!url || !key) return [];
+  const response = await fetch(
+    url + "/rest/v1/artist_brands?slug=eq.madam3&is_public=eq.true&select=id&limit=1",
+    { headers: { apikey: key }, cache: "no-store" }
+  ).catch(() => null);
+  if (!response?.ok) return [];
+  const brands = await response.json() as Array<{ id: string }>;
+  const id = brands[0]?.id;
+  if (!id) return [];
+  const links = await fetch(
+    url + "/rest/v1/artist_links?brand_id=eq." + id + "&is_visible=eq.true&select=id,label,url,kind,position&order=position.asc",
+    { headers: { apikey: key }, cache: "no-store" }
+  ).catch(() => null);
+  if (!links?.ok) return [];
+  const rows = await links.json() as PublicLink[];
+  return rows.filter((item) => {
+    try { return new URL(item.url).protocol === "https:"; }
+    catch { return false; }
+  });
+}
+
+export default async function Madam3Page(): Promise<React.JSX.Element> {
+  const links = await getPublicLinks();
+  const featured = links.filter((link) => ![APPLE_ARTIST, NEED_M3].includes(link.url));
+  return (
+    <main className={styles.page}>
+      <nav className={styles.nav} aria-label="MADAM3 navigation">
+        <a href="#top" className={styles.logo}>MADAM<span>3</span></a>
+        <div><a href="#music">Music</a><a href="#identity">The Artist</a><a href="#press">Press</a></div>
+        <a className={styles.listenNav} href={APPLE_ARTIST} target="_blank" rel="noreferrer">Listen ↗</a>
+      </nav>
+
+      <section className={styles.hero} id="top">
+        <div className={styles.heroNoise} aria-hidden="true" />
+        <div className={styles.heroSide}>
+          <span className={styles.vertical}>INDEPENDENT ARTIST / SOUTHERN ENERGY</span>
+          <span className={styles.heroCounter}>001 — MADAM3</span>
+        </div>
+        <div className={styles.heroCopy}>
+          <p className={styles.eyebrow}>THE OFFICIAL MUSIC WORLD</p>
+          <h1>MADAM<span>3</span></h1>
+          <p className={styles.tagline}>Music with a point of view.<br />Personality that doesn’t disappear.</p>
+          <div className={styles.heroActions}>
+            <a href={NEED_M3} target="_blank" rel="noreferrer" className={styles.pinkButton}>Listen to Need M3 <span>↗</span></a>
+            <a href="#identity" className={styles.textButton}>Meet MADAM3 ↓</a>
+          </div>
+        </div>
+        <div className={styles.heroArtwork} aria-label="MADAM3 artist identity artwork">
+          <span className={styles.artOutline}>M3</span>
+          <span className={styles.artStamp}>RECORDING ARTIST</span>
+          <span className={styles.artSub}>AN ORIGINAL WORLD<br />IN DEVELOPMENT</span>
+        </div>
+        <div className={styles.heroFoot}><span>MUSIC / STYLE / PERSONALITY</span><span>OUT THE CITY · ARTIST DEVELOPMENT</span></div>
+      </section>
+
+      <section className={styles.featured} id="music">
+        <div className={styles.sectionLead}><span className={styles.eyebrow}>01 / MUSIC</span><h2>The music is<br /><em>already out.</em></h2><p>Start with the official recorded catalog. No fake coming-soon announcements.</p></div>
+        <div className={styles.single}>
+          <div className={styles.cover}><span className={styles.coverTop}>MADAM3 / 2025</span><strong>NEED<br /><i>M3</i></strong><small>OFFICIAL RELEASE · COVER ARTWORK TO BE PROVIDED</small></div>
+          <div className={styles.singleInfo}>
+            <span className={styles.releaseLabel}>SINGLE · NOVEMBER 26, 2025</span>
+            <h3>Need M3</h3>
+            <p className={styles.feat}>feat. Don&apos;t Play With Me &amp; Popset</p>
+            <p>Hip-Hop/Rap. Released under Madam3. Open the original artist and release listings for verified audio and platform information.</p>
+            <div className={styles.singleActions}>
+              <a href={NEED_M3} target="_blank" rel="noreferrer">Listen to the single ↗</a>
+              <a href={APPLE_ARTIST} target="_blank" rel="noreferrer">Apple Music artist profile ↗</a>
+            </div>
+            <small className={styles.recordNote}>Original high-resolution release artwork and detailed credits will appear after they are supplied and approved.</small>
+          </div>
+        </div>
+      </section>
+
+      <section className={styles.identity} id="identity">
+        <div className={styles.identityTitle}><span className={styles.eyebrow}>02 / IDENTITY</span><h2>THE ARTIST.<br /><i>THE PERSONALITY.</i></h2></div>
+        <div className={styles.identityCopy}>
+          <h3>MADAM3 is the recording name.<br /><em>Madame is the presence.</em></h3>
+          <p>MADAM3 is a recording artist creating a visual and musical identity of her own. Her music-facing presence and Madame&apos;s hosting personality share a clear point of view: bold, expressive, and unapologetically individual.</p>
+          <p>Her visual world is developing through editorial pink, black, high-contrast portraits and confident styling. Her original imagery and biography will be finalized with artist approval.</p>
+          <div className={styles.identityTags}><span>HIP-HOP / RAP</span><span>RECORDING ARTIST</span><span>HOST / ENTERTAINER</span></div>
+        </div>
+      </section>
+
+      <section className={styles.memphis}>
+        <span className={styles.eyebrow}>03 / ON THE ROAD</span>
+        <div><h2>MEMPHIS.<br /><em>NEW YEAR. NEW MOMENTUM.</em></h2><p>December 30, 2026 – January 2, 2027. A creative and publicity visit centered on new connections, music discovery and real moments. Media appearances and performances have not been announced or confirmed.</p></div>
+        <span className={styles.memphisDate}>12.30 — 01.02</span>
+      </section>
+
+      <section className={styles.press} id="press">
+        <div><span className={styles.eyebrow}>04 / PRESS & BOOKING</span><h2>Meet the team<br />behind the movement.</h2></div>
+        <div className={styles.pressRight}><div><strong>MISSY</strong><span>PUBLICITY COORDINATION</span></div><p>MISSY leads the artist&apos;s internal press research, interview strategy and media outreach planning with Out the City. Press details and booking contacts will be published once the artist-approved electronic press kit is ready.</p><p className={styles.pressDisclaimer}>MADAM3 is in artist-development discussions. This page does not announce a signed Out the City Records or publishing agreement.</p></div>
+      </section>
+
+      <footer className={styles.footer}>
+        <div><strong>MADAM<span>3</span></strong><p>Music. Personality. Presence.</p></div>
+        <div className={styles.footerLinks}><a href={APPLE_ARTIST} target="_blank" rel="noreferrer">APPLE MUSIC ↗</a><a href={NEED_M3} target="_blank" rel="noreferrer">NEED M3 ↗</a>{featured.map((link) => <a href={link.url} key={link.id} target="_blank" rel="noreferrer">{link.label} ↗</a>)}</div>
+        <small>© 2026 MADAM3 · PUBLIC ARTIST PROFILE · ARTIST RIGHTS RESERVED</small>
+      </footer>
+    </main>
+  );
+}

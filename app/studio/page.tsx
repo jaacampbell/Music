@@ -116,6 +116,7 @@ export default function MusicStudioHome(): React.JSX.Element {
         <nav className="tmTopActions" aria-label="Studio navigation">
           <Link href={withProject("/dashboard")}>Projects</Link>
           <Link href="/player">Listen</Link>
+          <Link href="/artist-os?artist=madam3">Artists</Link>
           <button type="button" className={panel === "status" ? "active" : ""} onClick={() => setPanel(panel === "status" ? null : "status")}>System</button>
         </nav>
       </header>
