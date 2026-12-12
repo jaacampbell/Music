@@ -81,7 +81,7 @@ export default function ReleaseEngine({ brand }: { brand: ArtistBrandRow | null 
   }, [brandId]);
 
   const selected = useMemo(() => rows.find((item) => item.id === selectedId) ?? rows[0] ?? null, [rows, selectedId]);
-  const checklist = selected ? asChecklist(selected.metadata) : {};
+  const checklist: Record<string, boolean> = selected ? asChecklist(selected.metadata) : {};
   const complete = Object.values(checklist).filter(Boolean).length;
   const total = gates.length;
   const rights = record(selected?.metadata.rights);
@@ -120,6 +120,56 @@ export default function ReleaseEngine({ brand }: { brand: ArtistBrandRow | null 
       setNotice("Release workspace created. Nothing was delivered or published.");
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "Could not create release.");
+    } finally { setBusy(false); }
+  }
+
+
+  async function connectSongProject(): Promise<void> {
+    if (!selected || !brand || busy || selected.music_project_id) return;
+    setBusy(true);
+    setNotice("");
+    try {
+      const user = await getCurrentUser();
+      if (!user) throw new Error("Sign in to link the song project.");
+      const marker = "ARTIST-RELEASE-ID:" + selected.id;
+      const existing = await supabaseRest<Array<{ id: string }>>("music_projects", {
+        query: "select=id&brief=ilike.*" + marker + "*&limit=1"
+      });
+      let projectId = existing[0]?.id;
+      if (!projectId) {
+        const created = await supabaseRest<Array<{ id: string }>>("music_projects", {
+          method: "POST",
+          body: {
+            user_id: user.id, title: selected.title, status: "draft",
+            readiness: 0, active_section: "release",
+            brief: "Private song production workspace for " + brand.stylized_name + ". " + marker + ". Rights, audio and production versions pending verification."
+          }
+        });
+        projectId = created[0]?.id;
+      }
+      if (!projectId) throw new Error("Unable to create the canonical song workspace.");
+      const releases = await supabaseRest<Array<{ id: string }>>("music_releases", {
+        query: "select=id&project_id=eq." + projectId + "&limit=1"
+      });
+      if (!releases.length) {
+        await supabaseRest("music_releases", {
+          method: "POST",
+          body: {
+            project_id: projectId, user_id: user.id,
+            release_title: selected.title, artist_name: brand.stylized_name,
+            release_date: selected.release_date,
+            metadata: { artist_brand_id: brand.id, artist_release_schedule_id: selected.id, release_type: selected.release_type, intake_stage: "working_not_approved" }
+          }
+        });
+      }
+      await supabaseRest("artist_release_schedule", {
+        method: "PATCH", query: "id=eq." + selected.id + "&brand_id=eq." + brand.id,
+        body: { music_project_id: projectId }
+      });
+      await reload(selected.id);
+      setNotice("Connected to the canonical Music OS song project. Open the Dashboard to add source audio, versions, masters and agreements.");
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : "Could not connect the song project.");
     } finally { setBusy(false); }
   }
 
@@ -237,6 +287,7 @@ export default function ReleaseEngine({ brand }: { brand: ArtistBrandRow | null 
                 <div><span className={styles.eyebrow}>ARTIST / {brand.stylized_name}</span><h2>{selected.title}</h2><p>{selected.release_type.toUpperCase()} · {selected.release_date || "Release date TBD"}</p></div>
                 <span className={styles.statusPill}>{selected.status}</span>
               </div>
+              <div className={styles.songHandoff}>{selected.music_project_id ? <Link href={"/dashboard?projectId=" + encodeURIComponent(selected.music_project_id)}>Open canonical Song Dashboard ↗</Link> : <button type="button" disabled={busy} onClick={() => void connectSongProject()}>+ Create linked Music OS song workspace</button>}<small>Connects this artist’s release to music versions, private audio files, agreements and producer credits.</small></div>
               <div className={styles.progress}>
                 <div><b>Release documentation</b><span>{complete}/{total} items</span></div>
                 <div className={styles.track}><span style={{ width: ((complete / total) * 100) + "%" }} /></div>
