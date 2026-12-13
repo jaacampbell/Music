@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import LockerHall from "./LockerHall";
 import PortraitGallery from "./PortraitGallery";
 import styles from "./madam3.module.css";
 
@@ -50,6 +51,7 @@ export default async function Madam3Page(): Promise<React.JSX.Element> {
         <a className={styles.listenNav} href={APPLE_ARTIST} target="_blank" rel="noreferrer">Listen ↗</a>
       </nav>
 
+      <LockerHall />
       <section className={styles.hero} id="top">
         <div className={styles.heroNoise} aria-hidden="true" />
         <div className={styles.heroSide}>

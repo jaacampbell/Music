@@ -25,9 +25,11 @@ import type {
 } from "@/lib/artist-os/types";
 import styles from "./artist-os.module.css";
 import ReleaseEngine from "./ReleaseEngine";
+import DevelopmentPlan from "./DevelopmentPlan";
 import PublicityDesk from "./PublicityDesk";
 
 type Section =
+  | "development"
   | "command"
   | "releases"
   | "release-engine"
@@ -55,6 +57,7 @@ type QuickCreateAction =
 
 const NAV: Array<{ id: Section; label: string; icon: string; group?: string }> = [
   { id: "command", label: "Command Center", icon: "⌂" },
+  { id: "development", label: "Artist Development", icon: "✦" },
   { id: "releases", label: "Releases", icon: "♫" },
   { id: "release-engine", label: "Release Engine", icon: "◎" },
   { id: "publicity", label: "MISSY / Publicity", icon: "✦" },
@@ -736,7 +739,7 @@ export default function ArtistOsPage(): React.JSX.Element {
         </button>
 
         <nav className={styles.nav} aria-label="Artist OS">
-          {NAV.map((item, index) => (
+          {NAV.filter(item => item.id !== "development" || brand?.slug === "madam3").map((item, index) => (
             <div key={item.id}>
               {item.group && (index === 0 || NAV[index - 1]?.group !== item.group) && <div className={styles.navGroup}>{item.group}</div>}
               <button className={section === item.id ? styles.navActive : ""} onClick={() => setSection(item.id)}>
@@ -968,6 +971,7 @@ export default function ArtistOsPage(): React.JSX.Element {
 
         {section === "release-engine" && <ReleaseEngine brand={brand} />}
         {section === "publicity" && <PublicityDesk brand={brand} />}
+        {section === "development" && brand?.slug === "madam3" && <DevelopmentPlan />}
 
         {section === "releases" && brand?.slug === "madam3" && <ReleaseEngine brand={brand} />}
         {section === "releases" && brand?.slug !== "madam3" && (
