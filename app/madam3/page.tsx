@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import LockerHall from "./LockerHall";
 import PortraitGallery from "./PortraitGallery";
 import styles from "./madam3.module.css";
+import brandStyles from "./brand.module.css";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -43,13 +45,14 @@ export default async function Madam3Page(): Promise<React.JSX.Element> {
   const links = await getPublicLinks();
   const featured = links.filter((link) => ![APPLE_ARTIST, NEED_M3].includes(link.url));
   return (
-    <main className={styles.page}>
+    <main className={styles.page + " " + brandStyles.brand}>
       <nav className={styles.nav} aria-label="MADAM3 navigation">
-        <a href="#top" className={styles.logo}>MADAM<span>3</span></a>
+        <a href="#top" className={styles.logo}><Image src="/madam3/brand/wordmark.svg" alt="MADAM3" width={760} height={200} className={brandStyles.wordmark} unoptimized /></a>
         <div><a href="#music">Music</a><a href="#identity">The Artist</a><a href="#portraits">Portraits</a><a href="/madam3/press">Press / EPK</a></div>
         <a className={styles.listenNav} href={APPLE_ARTIST} target="_blank" rel="noreferrer">Listen ↗</a>
       </nav>
 
+      <LockerHall />
       <section className={styles.hero} id="top">
         <div className={styles.heroNoise} aria-hidden="true" />
         <div className={styles.heroSide}>
