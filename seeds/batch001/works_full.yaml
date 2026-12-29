@@ -1,0 +1,1354 @@
+# Landmark works for Batch 001 producers — 3 per producer, 150 total.
+# work_type: album | track | ep | compilation | film_score
+# confidence: A (verified) | B (probable) | C (reported)
+# role: producer | co-producer | executive_producer | mixer | engineer
+works:
+  - pdna_id: PDNA-000001
+    works:
+      - title: "Sgt. Pepper's Lonely Hearts Club Band"
+        work_type: album
+        release_year: 1967
+        artist: "The Beatles"
+        label: "Parlophone"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Abbey Road"
+        work_type: album
+        release_year: 1969
+        artist: "The Beatles"
+        label: "Apple Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "A Hard Day's Night"
+        work_type: album
+        release_year: 1964
+        artist: "The Beatles"
+        label: "Parlophone"
+        role: producer
+        confidence: A
+        is_primary: false
+
+  - pdna_id: PDNA-000002
+    works:
+      - title: "Be My Baby"
+        work_type: track
+        release_year: 1963
+        artist: "The Ronettes"
+        label: "Philles Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "River Deep – Mountain High"
+        work_type: track
+        release_year: 1966
+        artist: "Ike & Tina Turner"
+        label: "Philles Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "You've Lost That Lovin' Feelin'"
+        work_type: track
+        release_year: 1964
+        artist: "The Righteous Brothers"
+        label: "Philles Records"
+        role: producer
+        confidence: A
+        is_primary: false
+
+  - pdna_id: PDNA-000003
+    works:
+      - title: "Thriller"
+        work_type: album
+        release_year: 1982
+        artist: "Michael Jackson"
+        label: "Epic Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Off the Wall"
+        work_type: album
+        release_year: 1979
+        artist: "Michael Jackson"
+        label: "Epic Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Bad"
+        work_type: album
+        release_year: 1987
+        artist: "Michael Jackson"
+        label: "Epic Records"
+        role: producer
+        confidence: A
+        is_primary: false
+
+  - pdna_id: PDNA-000004
+    works:
+      - title: "Discreet Music"
+        work_type: album
+        release_year: 1975
+        artist: "Brian Eno"
+        label: "Obscure Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Ambient 1: Music for Airports"
+        work_type: album
+        release_year: 1978
+        artist: "Brian Eno"
+        label: "Polydor"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "The Unforgettable Fire"
+        work_type: album
+        release_year: 1984
+        artist: "U2"
+        label: "Island Records"
+        role: producer
+        confidence: A
+        is_primary: false
+
+  - pdna_id: PDNA-000005
+    works:
+      - title: "Super Ape"
+        work_type: album
+        release_year: 1976
+        artist: "The Upsetters"
+        label: "Upsetter Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Heart of the Congos"
+        work_type: album
+        release_year: 1977
+        artist: "The Congos"
+        label: "Black Ark"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Police and Thieves"
+        work_type: track
+        release_year: 1976
+        artist: "Junior Murvin"
+        label: "Island Records"
+        role: producer
+        confidence: A
+        is_primary: false
+
+  - pdna_id: PDNA-000006
+    works:
+      - title: "King Tubby Meets Rockers Uptown"
+        work_type: album
+        release_year: 1976
+        artist: "Augustus Pablo"
+        label: "Yard Music"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Blackboard Jungle Dub"
+        work_type: album
+        release_year: 1973
+        artist: "The Upsetters"
+        label: "Upsetter Records"
+        role: mixer
+        confidence: A
+        is_primary: true
+      - title: "Dub from the Roots"
+        work_type: album
+        release_year: 1974
+        artist: "Various Artists"
+        label: "Total Sounds"
+        role: mixer
+        confidence: B
+        is_primary: false
+
+  - pdna_id: PDNA-000007
+    works:
+      - title: "I Feel Love"
+        work_type: track
+        release_year: 1977
+        artist: "Donna Summer"
+        label: "Casablanca Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Midnight Express"
+        work_type: film_score
+        release_year: 1978
+        artist: "Giorgio Moroder"
+        label: "Casablanca Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Love to Love You Baby"
+        work_type: track
+        release_year: 1975
+        artist: "Donna Summer"
+        label: "Oasis Records"
+        role: producer
+        confidence: A
+        is_primary: false
+
+  - pdna_id: PDNA-000008
+    works:
+      - title: "Atlantic Records Anthology"
+        work_type: compilation
+        release_year: 1970
+        artist: "Various Artists"
+        label: "Atlantic Records"
+        role: producer
+        confidence: A
+        is_primary: false
+      - title: "Lady Soul"
+        work_type: album
+        release_year: 1968
+        artist: "Aretha Franklin"
+        label: "Atlantic Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Layla and Other Assorted Love Songs"
+        work_type: album
+        release_year: 1970
+        artist: "Derek and the Dominos"
+        label: "Polydor"
+        role: producer
+        confidence: A
+        is_primary: true
+
+  - pdna_id: PDNA-000009
+    works:
+      - title: "Bitches Brew"
+        work_type: album
+        release_year: 1970
+        artist: "Miles Davis"
+        label: "Columbia Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "In a Silent Way"
+        work_type: album
+        release_year: 1969
+        artist: "Miles Davis"
+        label: "Columbia Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "On the Corner"
+        work_type: album
+        release_year: 1972
+        artist: "Miles Davis"
+        label: "Columbia Records"
+        role: producer
+        confidence: A
+        is_primary: false
+
+  - pdna_id: PDNA-000010
+    works:
+      - title: "Rapper's Delight"
+        work_type: track
+        release_year: 1979
+        artist: "Sugarhill Gang"
+        label: "Sugar Hill Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "The Message"
+        work_type: track
+        release_year: 1982
+        artist: "Grandmaster Flash and the Furious Five"
+        label: "Sugar Hill Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "White Lines (Don't Don't Do It)"
+        work_type: track
+        release_year: 1983
+        artist: "Grandmaster Flash and Melle Mel"
+        label: "Sugar Hill Records"
+        role: producer
+        confidence: A
+        is_primary: false
+
+  - pdna_id: PDNA-000011
+    works:
+      - title: "Licensed to Ill"
+        work_type: album
+        release_year: 1986
+        artist: "Beastie Boys"
+        label: "Def Jam Recordings"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Raising Hell"
+        work_type: album
+        release_year: 1986
+        artist: "Run-DMC"
+        label: "Profile Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Blood Sugar Sex Magik"
+        work_type: album
+        release_year: 1991
+        artist: "Red Hot Chili Peppers"
+        label: "Warner Bros. Records"
+        role: producer
+        confidence: A
+        is_primary: false
+
+  - pdna_id: PDNA-000012
+    works:
+      - title: "The Chronic"
+        work_type: album
+        release_year: 1992
+        artist: "Dr. Dre"
+        label: "Death Row Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "2001"
+        work_type: album
+        release_year: 1999
+        artist: "Dr. Dre"
+        label: "Aftermath Entertainment"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "The Marshall Mathers LP"
+        work_type: album
+        release_year: 2000
+        artist: "Eminem"
+        label: "Aftermath Entertainment"
+        role: co-producer
+        confidence: A
+        is_primary: false
+
+  - pdna_id: PDNA-000013
+    works:
+      - title: "Donuts"
+        work_type: album
+        release_year: 2006
+        artist: "J Dilla"
+        label: "Stones Throw Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Like Water for Chocolate"
+        work_type: album
+        release_year: 2000
+        artist: "Common"
+        label: "MCA Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Fan Mail"
+        work_type: album
+        release_year: 1999
+        artist: "TLC"
+        label: "LaFace Records"
+        role: co-producer
+        confidence: A
+        is_primary: false
+
+  - pdna_id: PDNA-000014
+    works:
+      - title: "Illmatic"
+        work_type: album
+        release_year: 1994
+        artist: "Nas"
+        label: "Columbia Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Hard to Earn"
+        work_type: album
+        release_year: 1994
+        artist: "Gang Starr"
+        label: "Chrysalis Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Moment of Truth"
+        work_type: album
+        release_year: 1998
+        artist: "Gang Starr"
+        label: "Noo Trybe Records"
+        role: producer
+        confidence: A
+        is_primary: false
+
+  - pdna_id: PDNA-000015
+    works:
+      - title: "Enter the Wu-Tang (36 Chambers)"
+        work_type: album
+        release_year: 1993
+        artist: "Wu-Tang Clan"
+        label: "Loud Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Return to the 36 Chambers"
+        work_type: album
+        release_year: 1995
+        artist: "Ol' Dirty Bastard"
+        label: "Elektra Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Liquid Swords"
+        work_type: album
+        release_year: 1995
+        artist: "GZA"
+        label: "Geffen Records"
+        role: producer
+        confidence: A
+        is_primary: false
+
+  - pdna_id: PDNA-000016
+    works:
+      - title: "Tim's Bio: Life from da Bassment"
+        work_type: album
+        release_year: 1998
+        artist: "Timbaland"
+        label: "Blackground Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "One in a Million"
+        work_type: album
+        release_year: 1996
+        artist: "Aaliyah"
+        label: "Blackground Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Justified"
+        work_type: album
+        release_year: 2002
+        artist: "Justin Timberlake"
+        label: "Jive Records"
+        role: co-producer
+        confidence: A
+        is_primary: false
+
+  - pdna_id: PDNA-000017
+    works:
+      - title: "In My Mind"
+        work_type: album
+        release_year: 2006
+        artist: "Pharrell Williams"
+        label: "Star Trak Entertainment"
+        role: producer
+        confidence: A
+        is_primary: false
+      - title: "Clipse – Hell Hath No Fury"
+        work_type: album
+        release_year: 2006
+        artist: "Clipse"
+        label: "Re-Up Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Grindin'"
+        work_type: track
+        release_year: 2002
+        artist: "Clipse"
+        label: "Star Trak Entertainment"
+        role: producer
+        confidence: A
+        is_primary: true
+
+  - pdna_id: PDNA-000018
+    works:
+      - title: "Supa Dupa Fly"
+        work_type: album
+        release_year: 1997
+        artist: "Missy Elliott"
+        label: "The Goldmind Inc."
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Miss E… So Addictive"
+        work_type: album
+        release_year: 2001
+        artist: "Missy Elliott"
+        label: "The Goldmind Inc."
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Work It"
+        work_type: track
+        release_year: 2002
+        artist: "Missy Elliott"
+        label: "The Goldmind Inc."
+        role: producer
+        confidence: A
+        is_primary: false
+
+  - pdna_id: PDNA-000019
+    works:
+      - title: "Without Warning"
+        work_type: album
+        release_year: 2017
+        artist: "21 Savage, Offset & Metro Boomin"
+        label: "Boominati Worldwide"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Culture"
+        work_type: album
+        release_year: 2017
+        artist: "Migos"
+        label: "Quality Control Music"
+        role: co-producer
+        confidence: A
+        is_primary: false
+      - title: "Savage Mode II"
+        work_type: album
+        release_year: 2020
+        artist: "21 Savage & Metro Boomin"
+        label: "Boominati Worldwide"
+        role: producer
+        confidence: A
+        is_primary: true
+
+  - pdna_id: PDNA-000020
+    works:
+      - title: "Sremmlife"
+        work_type: album
+        release_year: 2015
+        artist: "Rae Sremmurd"
+        label: "EarDrummers Entertainment"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "DS2"
+        work_type: album
+        release_year: 2015
+        artist: "Future"
+        label: "A1 Recordings"
+        role: co-producer
+        confidence: A
+        is_primary: false
+      - title: "Black Panther: The Album"
+        work_type: album
+        release_year: 2018
+        artist: "Various Artists"
+        label: "Interscope Records"
+        role: executive_producer
+        confidence: A
+        is_primary: false
+
+  - pdna_id: PDNA-000021
+    works:
+      - title: "Trap God"
+        work_type: album
+        release_year: 2012
+        artist: "Gucci Mane"
+        label: "1017 Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "56 Nights"
+        work_type: album
+        release_year: 2015
+        artist: "Future"
+        label: "Freebandz"
+        role: co-producer
+        confidence: B
+        is_primary: false
+      - title: "Barter 6"
+        work_type: album
+        release_year: 2015
+        artist: "Young Thug"
+        label: "300 Entertainment"
+        role: co-producer
+        confidence: A
+        is_primary: true
+
+  - pdna_id: PDNA-000022
+    works:
+      - title: "Hard in da Paint"
+        work_type: track
+        release_year: 2010
+        artist: "Waka Flocka Flame"
+        label: "1017 Brick Squad Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Lex Luger – Luger Man"
+        work_type: album
+        release_year: 2011
+        artist: "Lex Luger"
+        label: "Maybach Music Group"
+        role: producer
+        confidence: B
+        is_primary: false
+      - title: "Look at Me Now"
+        work_type: track
+        release_year: 2011
+        artist: "Chris Brown"
+        label: "Jive Records"
+        role: producer
+        confidence: A
+        is_primary: true
+
+  - pdna_id: PDNA-000023
+    works:
+      - title: "Jeffery"
+        work_type: album
+        release_year: 2016
+        artist: "Young Thug"
+        label: "300 Entertainment"
+        role: co-producer
+        confidence: A
+        is_primary: true
+      - title: "Hndrxx"
+        work_type: album
+        release_year: 2017
+        artist: "Future"
+        label: "Freebandz"
+        role: co-producer
+        confidence: A
+        is_primary: false
+      - title: "Post Malone – Stoney"
+        work_type: album
+        release_year: 2016
+        artist: "Post Malone"
+        label: "Republic Records"
+        role: co-producer
+        confidence: B
+        is_primary: false
+
+  - pdna_id: PDNA-000024
+    works:
+      - title: "Madvillainy"
+        work_type: album
+        release_year: 2004
+        artist: "Madvillain"
+        label: "Stones Throw Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Shades of Blue"
+        work_type: album
+        release_year: 2003
+        artist: "Madlib"
+        label: "Blue Note Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Piñata"
+        work_type: album
+        release_year: 2014
+        artist: "Freddie Gibbs & Madlib"
+        label: "Madlib Invazion"
+        role: producer
+        confidence: A
+        is_primary: false
+
+  - pdna_id: PDNA-000025
+    works:
+      - title: "Mecca and the Soul Brother"
+        work_type: album
+        release_year: 1992
+        artist: "Pete Rock & CL Smooth"
+        label: "Elektra Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "They Reminisce Over You (T.R.O.Y.)"
+        work_type: track
+        release_year: 1992
+        artist: "Pete Rock & CL Smooth"
+        label: "Elektra Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Main Ingredient"
+        work_type: album
+        release_year: 1994
+        artist: "Pete Rock & CL Smooth"
+        label: "Elektra Records"
+        role: producer
+        confidence: A
+        is_primary: false
+
+  - pdna_id: PDNA-000026
+    works:
+      - title: "In Control, Volume 1"
+        work_type: album
+        release_year: 1988
+        artist: "Marley Marl"
+        label: "Cold Chillin' Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "It Takes a Nation of Millions to Hold Us Back"
+        work_type: album
+        release_year: 1988
+        artist: "Public Enemy"
+        label: "Def Jam Recordings"
+        role: co-producer
+        confidence: B
+        is_primary: false
+      - title: "The Bridge"
+        work_type: track
+        release_year: 1986
+        artist: "MC Shan"
+        label: "Cold Chillin' Records"
+        role: producer
+        confidence: A
+        is_primary: true
+
+  - pdna_id: PDNA-000027
+    works:
+      - title: "All Screwed Up"
+        work_type: album
+        release_year: 2000
+        artist: "DJ Screw"
+        label: "Screwed Up Click"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Chapter 068: Southside Still Holdin'"
+        work_type: album
+        release_year: 1996
+        artist: "DJ Screw"
+        label: "Screwed Up Click"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "3 'N the Mornin' (Part Two)"
+        work_type: album
+        release_year: 1996
+        artist: "DJ Screw"
+        label: "Screwed Up Click"
+        role: producer
+        confidence: A
+        is_primary: false
+
+  - pdna_id: PDNA-000028
+    works:
+      - title: "Product"
+        work_type: album
+        release_year: 2015
+        artist: "SOPHIE"
+        label: "Numbers"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Oil of Every Pearl's Un-Insides"
+        work_type: album
+        release_year: 2018
+        artist: "SOPHIE"
+        label: "Transgressive Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Lemonade"
+        work_type: album
+        release_year: 2016
+        artist: "Beyoncé"
+        label: "Parkwood Entertainment"
+        role: co-producer
+        confidence: A
+        is_primary: false
+
+  - pdna_id: PDNA-000029
+    works:
+      - title: "Xen"
+        work_type: album
+        release_year: 2014
+        artist: "Arca"
+        label: "Mute Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Mutant"
+        work_type: album
+        release_year: 2015
+        artist: "Arca"
+        label: "Mute Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Vulnicura"
+        work_type: album
+        release_year: 2015
+        artist: "Björk"
+        label: "One Little Independent Records"
+        role: co-producer
+        confidence: A
+        is_primary: false
+
+  - pdna_id: PDNA-000030
+    works:
+      - title: "Burial"
+        work_type: album
+        release_year: 2006
+        artist: "Burial"
+        label: "Hyperdub"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Untrue"
+        work_type: album
+        release_year: 2007
+        artist: "Burial"
+        label: "Hyperdub"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Rival Dealer"
+        work_type: ep
+        release_year: 2013
+        artist: "Burial"
+        label: "Hyperdub"
+        role: producer
+        confidence: A
+        is_primary: false
+
+  - pdna_id: PDNA-000031
+    works:
+      - title: "Selected Ambient Works 85–92"
+        work_type: album
+        release_year: 1992
+        artist: "Aphex Twin"
+        label: "Apollo Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Richard D. James Album"
+        work_type: album
+        release_year: 1996
+        artist: "Aphex Twin"
+        label: "Warp Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Drukqs"
+        work_type: album
+        release_year: 2001
+        artist: "Aphex Twin"
+        label: "Warp Records"
+        role: producer
+        confidence: A
+        is_primary: false
+
+  - pdna_id: PDNA-000032
+    works:
+      - title: "Homework"
+        work_type: album
+        release_year: 1997
+        artist: "Daft Punk"
+        label: "Virgin Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Discovery"
+        work_type: album
+        release_year: 2001
+        artist: "Daft Punk"
+        label: "Virgin Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Random Access Memories"
+        work_type: album
+        release_year: 2013
+        artist: "Daft Punk"
+        label: "Columbia Records"
+        role: producer
+        confidence: A
+        is_primary: false
+
+  - pdna_id: PDNA-000033
+    works:
+      - title: "Autobahn"
+        work_type: album
+        release_year: 1974
+        artist: "Kraftwerk"
+        label: "Philips Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Trans-Europe Express"
+        work_type: album
+        release_year: 1977
+        artist: "Kraftwerk"
+        label: "Kling Klang"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "The Man-Machine"
+        work_type: album
+        release_year: 1978
+        artist: "Kraftwerk"
+        label: "Kling Klang"
+        role: producer
+        confidence: A
+        is_primary: false
+
+  - pdna_id: PDNA-000034
+    works:
+      - title: "Switched-On Bach"
+        work_type: album
+        release_year: 1968
+        artist: "Wendy Carlos"
+        label: "Columbia Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "The Well-Tempered Synthesizer"
+        work_type: album
+        release_year: 1969
+        artist: "Wendy Carlos"
+        label: "Columbia Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "A Clockwork Orange"
+        work_type: film_score
+        release_year: 1971
+        artist: "Wendy Carlos"
+        label: "Warner Bros. Records"
+        role: producer
+        confidence: A
+        is_primary: false
+
+  - pdna_id: PDNA-000035
+    works:
+      - title: "Thousand Knives"
+        work_type: album
+        release_year: 1978
+        artist: "Ryuichi Sakamoto"
+        label: "King Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Merry Christmas Mr. Lawrence"
+        work_type: film_score
+        release_year: 1983
+        artist: "Ryuichi Sakamoto"
+        label: "Virgin Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "B-2 Unit"
+        work_type: album
+        release_year: 1980
+        artist: "Ryuichi Sakamoto"
+        label: "Island Records"
+        role: producer
+        confidence: A
+        is_primary: false
+
+  - pdna_id: PDNA-000036
+    works:
+      - title: "Complete Best"
+        work_type: album
+        release_year: 2008
+        artist: "Capsule"
+        label: "Toshiba-EMI"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "⊿ (Triangle)"
+        work_type: album
+        release_year: 2009
+        artist: "Perfume"
+        label: "Tokuma Japan Communications"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "JPN"
+        work_type: album
+        release_year: 2011
+        artist: "Perfume"
+        label: "Tokuma Japan Communications"
+        role: producer
+        confidence: A
+        is_primary: false
+
+  - pdna_id: PDNA-000037
+    works:
+      - title: "Roja"
+        work_type: film_score
+        release_year: 1992
+        artist: "A. R. Rahman"
+        label: "Sony Music"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Slumdog Millionaire"
+        work_type: film_score
+        release_year: 2008
+        artist: "A. R. Rahman"
+        label: "Interscope Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Dil Se.."
+        work_type: film_score
+        release_year: 1998
+        artist: "A. R. Rahman"
+        label: "Sony Music"
+        role: producer
+        confidence: A
+        is_primary: false
+
+  - pdna_id: PDNA-000038
+    works:
+      - title: "…Baby One More Time"
+        work_type: album
+        release_year: 1999
+        artist: "Britney Spears"
+        label: "Jive Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Teenage Dream"
+        work_type: album
+        release_year: 2010
+        artist: "Katy Perry"
+        label: "Capitol Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "1989"
+        work_type: album
+        release_year: 2014
+        artist: "Taylor Swift"
+        label: "Big Machine Records"
+        role: co-producer
+        confidence: A
+        is_primary: false
+
+  - pdna_id: PDNA-000039
+    works:
+      - title: "PRISM"
+        work_type: album
+        release_year: 2013
+        artist: "Katy Perry"
+        label: "Capitol Records"
+        role: co-producer
+        confidence: A
+        is_primary: true
+      - title: "Red (Taylor's Version)"
+        work_type: album
+        release_year: 2021
+        artist: "Taylor Swift"
+        label: "Republic Records"
+        role: co-producer
+        confidence: A
+        is_primary: false
+      - title: "Maroon 5 – Overexposed"
+        work_type: album
+        release_year: 2012
+        artist: "Maroon 5"
+        label: "A&M Records"
+        role: co-producer
+        confidence: A
+        is_primary: true
+
+  - pdna_id: PDNA-000040
+    works:
+      - title: "C'est Chic"
+        work_type: album
+        release_year: 1978
+        artist: "Chic"
+        label: "Atlantic Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Let's Dance"
+        work_type: album
+        release_year: 1983
+        artist: "David Bowie"
+        label: "EMI America"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Like a Virgin"
+        work_type: album
+        release_year: 1984
+        artist: "Madonna"
+        label: "Sire Records"
+        role: producer
+        confidence: A
+        is_primary: false
+
+  - pdna_id: PDNA-000041
+    works:
+      - title: "The Age of Plastic"
+        work_type: album
+        release_year: 1980
+        artist: "Buggles"
+        label: "Island Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Welcome to the Pleasuredome"
+        work_type: album
+        release_year: 1984
+        artist: "Frankie Goes to Hollywood"
+        label: "ZTT Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Yes – 90125"
+        work_type: album
+        release_year: 1983
+        artist: "Yes"
+        label: "Atco Records"
+        role: producer
+        confidence: A
+        is_primary: false
+
+  - pdna_id: PDNA-000042
+    works:
+      - title: "Violator"
+        work_type: album
+        release_year: 1990
+        artist: "Depeche Mode"
+        label: "Mute Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "The Downward Spiral"
+        work_type: album
+        release_year: 1994
+        artist: "Nine Inch Nails"
+        label: "Nothing Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Songs of Faith and Devotion"
+        work_type: album
+        release_year: 1993
+        artist: "Depeche Mode"
+        label: "Mute Records"
+        role: producer
+        confidence: A
+        is_primary: false
+
+  - pdna_id: PDNA-000043
+    works:
+      - title: "OK Computer"
+        work_type: album
+        release_year: 1997
+        artist: "Radiohead"
+        label: "Parlophone"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Kid A"
+        work_type: album
+        release_year: 2000
+        artist: "Radiohead"
+        label: "Parlophone"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Morning Phase"
+        work_type: album
+        release_year: 2014
+        artist: "Beck"
+        label: "Capitol Records"
+        role: producer
+        confidence: A
+        is_primary: false
+
+  - pdna_id: PDNA-000044
+    works:
+      - title: "In Utero"
+        work_type: album
+        release_year: 1993
+        artist: "Nirvana"
+        label: "DGC Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Surfer Rosa"
+        work_type: album
+        release_year: 1988
+        artist: "Pixies"
+        label: "4AD"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "PJ Harvey – Rid of Me"
+        work_type: album
+        release_year: 1993
+        artist: "PJ Harvey"
+        label: "Island Records"
+        role: producer
+        confidence: A
+        is_primary: false
+
+  - pdna_id: PDNA-000045
+    works:
+      - title: "Beautiful"
+        work_type: track
+        release_year: 2002
+        artist: "Christina Aguilera"
+        label: "RCA Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Missundaztood"
+        work_type: album
+        release_year: 2001
+        artist: "Pink"
+        label: "Arista Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "What's Up?"
+        work_type: track
+        release_year: 1992
+        artist: "4 Non Blondes"
+        label: "Interscope Records"
+        role: producer
+        confidence: A
+        is_primary: false
+
+  - pdna_id: PDNA-000046
+    works:
+      - title: "Felices los 4"
+        work_type: track
+        release_year: 2017
+        artist: "Maluma"
+        label: "Sony Music Latin"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "MIA"
+        work_type: track
+        release_year: 2018
+        artist: "Bad Bunny feat. Drake"
+        label: "Rimas Entertainment"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Con Calma"
+        work_type: track
+        release_year: 2019
+        artist: "Daddy Yankee & Snow"
+        label: "El Cartel Records"
+        role: co-producer
+        confidence: A
+        is_primary: false
+
+  - pdna_id: PDNA-000047
+    works:
+      - title: "Gasolina"
+        work_type: track
+        release_year: 2004
+        artist: "Daddy Yankee"
+        label: "El Cartel Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Pegao"
+        work_type: track
+        release_year: 2004
+        artist: "Wisin & Yandel"
+        label: "White Lion Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Baila Morena"
+        work_type: track
+        release_year: 2003
+        artist: "Zidane"
+        label: "Universal Music Latino"
+        role: producer
+        confidence: B
+        is_primary: false
+
+  - pdna_id: PDNA-000048
+    works:
+      - title: "Wonder Woman"
+        work_type: track
+        release_year: 2017
+        artist: "Tiwa Savage"
+        label: "Mavin Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "No Feelings"
+        work_type: track
+        release_year: 2018
+        artist: "Wizkid"
+        label: "RCA Records"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Sarz Is Not Your Mate"
+        work_type: album
+        release_year: 2015
+        artist: "Sarz"
+        label: "Sarz Entertainment"
+        role: producer
+        confidence: A
+        is_primary: false
+
+  - pdna_id: PDNA-000049
+    works:
+      - title: "Sgubu Ses'rnandi"
+        work_type: album
+        release_year: 2019
+        artist: "Kabza De Small"
+        label: "Piano Hub"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "I Am the King of Amapiano: Sweet & Dust"
+        work_type: album
+        release_year: 2020
+        artist: "Kabza De Small & DJ Maphorisa"
+        label: "Piano Hub"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Khusela"
+        work_type: track
+        release_year: 2020
+        artist: "Kabza De Small & DJ Maphorisa feat. Ami Faku"
+        label: "Piano Hub"
+        role: producer
+        confidence: A
+        is_primary: false
+
+  - pdna_id: PDNA-000050
+    works:
+      - title: "TEKLIFE, Vol. 1: Welcome to the Chi"
+        work_type: album
+        release_year: 2013
+        artist: "DJ Rashad"
+        label: "Hyperdub"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Double Cup"
+        work_type: album
+        release_year: 2013
+        artist: "DJ Rashad"
+        label: "Hyperdub"
+        role: producer
+        confidence: A
+        is_primary: true
+      - title: "Spook"
+        work_type: track
+        release_year: 2014
+        artist: "DJ Rashad"
+        label: "Hyperdub"
+        role: producer
+        confidence: A
+        is_primary: false

@@ -705,6 +705,77 @@ def dna_iterate(ctx, pdna_id, ctx_filter):
         console.print(Panel(prompt_text, title=panel_title))
 
 
+@dna_group.command("works")
+@click.argument("pdna_id")
+@click.option("--type", "work_type_filter", default=None,
+              help="Filter by work_type (album, track, ep, compilation, film_score)")
+@click.pass_context
+def dna_works(ctx, pdna_id, work_type_filter):
+    """Show landmark works and credits for a producer."""
+    from sqlalchemy import create_engine, text
+    engine = create_engine(ctx.obj["db_url"])
+
+    with engine.connect() as conn:
+        p = conn.execute(
+            text("SELECT id, name FROM producers WHERE pdna_id = :id"), {"id": pdna_id}
+        ).fetchone()
+        if not p:
+            console.print(f"[red]Producer {pdna_id} not found.[/]")
+            return
+
+        params = {"pid": p[0]}
+        type_clause = ""
+        if work_type_filter:
+            type_clause = " AND w.work_type = :wtype"
+            params["wtype"] = work_type_filter
+
+        rows = conn.execute(
+            text(
+                "SELECT w.title, w.work_type, w.release_year, w.artist, w.label, "
+                "c.role, c.is_primary, c.confidence "
+                "FROM credits c "
+                "JOIN works w ON w.id = c.work_id "
+                f"WHERE c.producer_id = :pid{type_clause} "
+                "ORDER BY w.release_year NULLS LAST, w.title"
+            ),
+            params,
+        ).fetchall()
+
+    if not rows:
+        msg = f"No works for {pdna_id}"
+        if work_type_filter:
+            msg += f" of type '{work_type_filter}'"
+        console.print(f"[yellow]{msg}.[/]")
+        return
+
+    title = f"Works — {pdna_id}  {p[1]}"
+    if work_type_filter:
+        title += f" [{work_type_filter}]"
+
+    table = Table(title=title)
+    table.add_column("Year", justify="right", style="dim")
+    table.add_column("Title")
+    table.add_column("Artist")
+    table.add_column("Type", style="dim")
+    table.add_column("Role")
+    table.add_column("Conf", justify="center")
+
+    for row in rows:
+        title_str, work_type, year, artist, label, role, is_primary, confidence = (
+            row[0], row[1], row[2], row[3], row[4], row[5], row[6], row[7]
+        )
+        title_display = f"[bold]{title_str}[/]" if is_primary else title_str
+        table.add_row(
+            str(year) if year else "[dim]—[/]",
+            title_display,
+            artist or "[dim]—[/]",
+            work_type or "",
+            role or "",
+            confidence or "",
+        )
+    console.print(table)
+
+
 @dna_group.command("gear")
 @click.argument("pdna_id")
 @click.option("--category", "category_filter", default=None,
