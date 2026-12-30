@@ -8,6 +8,7 @@ import yaml
 from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
+from rich.tree import Tree
 
 console = Console()
 
@@ -920,6 +921,109 @@ def dna_collabs(ctx, pdna_id, edge_type_filter):
             notes_str,
         )
     console.print(table)
+
+
+@dna_group.command("graph")
+@click.argument("pdna_id")
+@click.option("--depth", default=1, show_default=True, type=click.IntRange(1, 2),
+              help="1 = direct edges only; 2 = one additional hop on PDNA edges")
+@click.pass_context
+def dna_graph(ctx, pdna_id, depth):
+    """Show producer network: influence (in/out) and collaborators."""
+    from sqlalchemy import create_engine, text
+    engine = create_engine(ctx.obj["db_url"])
+
+    with engine.connect() as conn:
+        p = conn.execute(
+            text("SELECT id, name FROM producers WHERE pdna_id = :id"), {"id": pdna_id}
+        ).fetchone()
+        if not p:
+            console.print(f"[red]Producer {pdna_id} not found.[/]")
+            return
+        pid = p[0]
+
+        influencers = conn.execute(text(
+            "SELECT p2.pdna_id, p2.name, ie.direction, ie.strength "
+            "FROM influence_edges ie JOIN producers p2 ON p2.id = ie.from_producer_id "
+            "WHERE ie.to_producer_id = :pid ORDER BY ie.strength DESC NULLS LAST, p2.name"
+        ), {"pid": pid}).fetchall()
+
+        influenced = conn.execute(text(
+            "SELECT p2.pdna_id, p2.name, ie.direction, ie.strength "
+            "FROM influence_edges ie JOIN producers p2 ON p2.id = ie.to_producer_id "
+            "WHERE ie.from_producer_id = :pid ORDER BY ie.strength DESC NULLS LAST, p2.name"
+        ), {"pid": pid}).fetchall()
+
+        collabs = conn.execute(text(
+            "SELECT COALESCE(p2.name, ce.to_entity_name) AS entity_name, "
+            "p2.pdna_id AS to_pdna_id, ce.edge_type, ce.strength "
+            "FROM collaborator_edges ce "
+            "LEFT JOIN producers p2 ON p2.id = ce.to_producer_id "
+            "WHERE ce.from_producer_id = :pid ORDER BY ce.edge_type, entity_name"
+        ), {"pid": pid}).fetchall()
+
+        hop2_influenced: list = []
+        if depth >= 2:
+            influenced_ids = [r[0] for r in influenced]
+            for child_pdna_id in influenced_ids:
+                child_row = conn.execute(
+                    text("SELECT id FROM producers WHERE pdna_id = :id"), {"id": child_pdna_id}
+                ).fetchone()
+                if not child_row:
+                    continue
+                rows2 = conn.execute(text(
+                    "SELECT p2.pdna_id, p2.name, ie.direction, ie.strength "
+                    "FROM influence_edges ie JOIN producers p2 ON p2.id = ie.to_producer_id "
+                    "WHERE ie.from_producer_id = :pid ORDER BY ie.strength DESC NULLS LAST"
+                ), {"pid": child_row[0]}).fetchall()
+                hop2_influenced.append((child_pdna_id, rows2))
+
+    tree = Tree(f"[bold cyan]{pdna_id}[/] [bold]{p[1]}[/]")
+
+    if influencers:
+        infl_branch = tree.add("[yellow]◀ influenced by[/]")
+        for row in influencers:
+            cpid, cname, direction, strength = row[0], row[1], row[2], row[3]
+            s = f"  [dim]str {strength}[/]" if strength else ""
+            d = f" [dim]({direction})[/]" if direction else ""
+            infl_branch.add(f"[cyan]{cpid}[/] {cname}{d}{s}")
+
+    if influenced:
+        out_branch = tree.add("[green]▶ influenced[/]")
+        for row in influenced:
+            cpid, cname, direction, strength = row[0], row[1], row[2], row[3]
+            s = f"  [dim]str {strength}[/]" if strength else ""
+            d = f" [dim]({direction})[/]" if direction else ""
+            child_node = out_branch.add(f"[cyan]{cpid}[/] {cname}{d}{s}")
+            if depth >= 2:
+                for child_pdna_id, rows2 in hop2_influenced:
+                    if child_pdna_id == cpid:
+                        for r2 in rows2[:5]:
+                            s2 = f"  [dim]str {r2[3]}[/]" if r2[3] else ""
+                            child_node.add(f"[dim cyan]{r2[0]}[/] [dim]{r2[1]}[/]{s2}")
+
+    if collabs:
+        by_type: dict[str, list] = {}
+        for row in collabs:
+            et = row[2] or "other"
+            by_type.setdefault(et, []).append(row)
+        collab_branch = tree.add("[magenta]⟷ collaborators[/]")
+        for et, items in sorted(by_type.items()):
+            type_node = collab_branch.add(f"[dim]{et}[/]")
+            for row in items:
+                entity_name, to_pdna_id, _, strength = row[0], row[1], row[2], row[3]
+                s = f"  [dim]str {strength}[/]" if strength else ""
+                if to_pdna_id:
+                    type_node.add(f"[cyan]{to_pdna_id}[/] {entity_name}{s}")
+                else:
+                    type_node.add(f"{entity_name}{s}")
+
+    console.print(tree)
+    console.print(
+        f"\n[dim]influencers: {len(influencers)}  "
+        f"influenced: {len(influenced)}  "
+        f"collabs: {len(collabs)}[/]"
+    )
 
 
 @dna_group.command("compare")
