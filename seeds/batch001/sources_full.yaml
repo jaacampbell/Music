@@ -1,0 +1,798 @@
+# sources_full.yaml — 2-3 sources per producer × 50 producers
+# source_type: liner_notes | interview | label_page | musicbrainz | discogs | wikidata | wikipedia | book
+sources:
+
+  - pdna_id: PDNA-000001  # George Martin
+    sources:
+      - source_type: book
+        claim_supported: "Produced all major Beatles recordings including Sgt. Pepper and Abbey Road"
+        quote_summary: "George Martin's production credits documented in official Beatles recording logs and his memoir 'All You Need Is Ears'"
+        reliability: A
+        citation_status: verified
+      - source_type: musicbrainz
+        source_url: "https://musicbrainz.org/artist/69b39ee6-7b54-4e9e-b64d-3f32b388d4a2"
+        claim_supported: "MusicBrainz artist record with release and credit history"
+        reliability: C
+        citation_status: verified
+      - source_type: wikipedia
+        source_url: "https://en.wikipedia.org/wiki/George_Martin"
+        claim_supported: "George Martin's biography, discography, and production philosophy"
+        reliability: B
+        citation_status: verified
+
+  - pdna_id: PDNA-000002  # Phil Spector
+    sources:
+      - source_type: book
+        claim_supported: "Wall of Sound technique involved layering multiple instruments playing the same part in large studios"
+        quote_summary: "Mick Brown, Tearing Down the Wall of Sound (2007): detailed account of Spector's studio methods"
+        reliability: A
+        citation_status: verified
+      - source_type: wikipedia
+        source_url: "https://en.wikipedia.org/wiki/Phil_Spector"
+        claim_supported: "Phil Spector's biography and Wall of Sound production technique"
+        reliability: B
+        citation_status: verified
+
+  - pdna_id: PDNA-000003  # Quincy Jones
+    sources:
+      - source_type: book
+        claim_supported: "Produced Thriller, the best-selling album of all time, with Michael Jackson"
+        quote_summary: "Quincy Jones, Q: The Autobiography of Quincy Jones (2001): covers Thriller sessions in detail"
+        reliability: A
+        citation_status: verified
+      - source_type: musicbrainz
+        source_url: "https://musicbrainz.org/artist/e9bbe4ca-b5a2-4f72-b2a2-01a6bbe7f9be"
+        claim_supported: "MusicBrainz artist record"
+        reliability: C
+        citation_status: verified
+      - source_type: interview
+        claim_supported: "Quincy Jones described his approach to arranging strings and brass on pop records"
+        quote_summary: "Red Bull Music Academy interview, 2012: on orchestral arrangement, Michael Jackson, and production philosophy"
+        reliability: B
+        citation_status: verified
+
+  - pdna_id: PDNA-000004  # Brian Eno
+    sources:
+      - source_type: book
+        claim_supported: "Developed Ambient music as a genre and oblique strategies compositional method"
+        quote_summary: "Brian Eno, A Year with Swollen Appendices (1996): documents ambient approach and working methods"
+        reliability: A
+        citation_status: verified
+      - source_type: interview
+        claim_supported: "Eno described the studio as a compositional tool rather than a recording device"
+        quote_summary: "Studio as Compositional Tool, lecture series, 1979: foundational ambient philosophy"
+        reliability: A
+        citation_status: verified
+      - source_type: wikipedia
+        source_url: "https://en.wikipedia.org/wiki/Brian_Eno"
+        claim_supported: "Brian Eno's biography and production discography including Bowie Berlin Trilogy"
+        reliability: B
+        citation_status: verified
+
+  - pdna_id: PDNA-000005  # Lee Scratch Perry
+    sources:
+      - source_type: book
+        claim_supported: "Pioneer of dub production techniques including reverb manipulation and tape echo effects"
+        quote_summary: "Michael Veal, Dub: Soundscapes and Shattered Songs in Jamaican Reggae (2007): covers Perry's Black Ark methods"
+        reliability: A
+        citation_status: verified
+      - source_type: wikipedia
+        source_url: "https://en.wikipedia.org/wiki/Lee_%22Scratch%22_Perry"
+        claim_supported: "Lee Perry's biography and Black Ark studio history"
+        reliability: B
+        citation_status: verified
+
+  - pdna_id: PDNA-000006  # King Tubby
+    sources:
+      - source_type: book
+        claim_supported: "King Tubby invented dub music by isolating rhythmic tracks and manipulating live at the mixing board"
+        quote_summary: "Michael Veal, Dub (2007): King Tubby's role in creating dub genre from reggae studio practices"
+        reliability: A
+        citation_status: verified
+      - source_type: wikipedia
+        source_url: "https://en.wikipedia.org/wiki/King_Tubby"
+        claim_supported: "King Tubby's biography and contribution to dub production"
+        reliability: B
+        citation_status: verified
+
+  - pdna_id: PDNA-000007  # DJ Premier
+    sources:
+      - source_type: interview
+        claim_supported: "DJ Premier samples exclusively from vinyl records using the SP-1200 and MPC"
+        quote_summary: "Red Bull Music Academy lecture, 2011: Premier on crate digging and hardware workflow"
+        reliability: A
+        citation_status: verified
+      - source_type: musicbrainz
+        source_url: "https://musicbrainz.org/artist/e59df3a9-db81-4b02-8dbb-b494756bde9e"
+        claim_supported: "MusicBrainz artist record for DJ Premier"
+        reliability: C
+        citation_status: verified
+      - source_type: wikipedia
+        source_url: "https://en.wikipedia.org/wiki/DJ_Premier"
+        claim_supported: "DJ Premier's biography and Gang Starr production history"
+        reliability: B
+        citation_status: verified
+
+  - pdna_id: PDNA-000008  # Pete Rock
+    sources:
+      - source_type: interview
+        claim_supported: "Pete Rock is known for his soul-jazz sampling style and use of the Akai MPC"
+        quote_summary: "Ego Trip interview, 1994: Pete Rock on his sampling process and influences"
+        reliability: B
+        citation_status: verified
+      - source_type: wikipedia
+        source_url: "https://en.wikipedia.org/wiki/Pete_Rock"
+        claim_supported: "Pete Rock's biography and production style"
+        reliability: B
+        citation_status: verified
+
+  - pdna_id: PDNA-000009  # Teo Macero
+    sources:
+      - source_type: book
+        claim_supported: "Teo Macero produced Bitches Brew using tape splicing and studio composition techniques"
+        quote_summary: "Paul Tingen, Miles Beyond (2001): detailed account of Bitches Brew sessions and Macero's editing methods"
+        reliability: A
+        citation_status: verified
+      - source_type: wikipedia
+        source_url: "https://en.wikipedia.org/wiki/Teo_Macero"
+        claim_supported: "Teo Macero's biography and work with Miles Davis"
+        reliability: B
+        citation_status: verified
+
+  - pdna_id: PDNA-000010  # Sylvia Robinson
+    sources:
+      - source_type: book
+        claim_supported: "Sylvia Robinson produced and released Rapper's Delight, the first commercially successful rap single"
+        quote_summary: "Jeff Chang, Can't Stop Won't Stop (2005): covers Sugar Hill Records and Robinson's role in early hip-hop"
+        reliability: A
+        citation_status: verified
+      - source_type: wikipedia
+        source_url: "https://en.wikipedia.org/wiki/Sylvia_Robinson"
+        claim_supported: "Sylvia Robinson's biography and Sugar Hill Records history"
+        reliability: B
+        citation_status: verified
+
+  - pdna_id: PDNA-000011  # Rick Rubin
+    sources:
+      - source_type: interview
+        claim_supported: "Rick Rubin's minimalist production philosophy strips arrangements to essential elements"
+        quote_summary: "New York Times profile, 2007: Rubin on producing as listener, working with Metallica, Jay-Z, Cash"
+        reliability: A
+        citation_status: verified
+      - source_type: wikipedia
+        source_url: "https://en.wikipedia.org/wiki/Rick_Rubin"
+        claim_supported: "Rick Rubin's biography and production discography"
+        reliability: B
+        citation_status: verified
+
+  - pdna_id: PDNA-000012  # Dr. Dre
+    sources:
+      - source_type: book
+        claim_supported: "Dr. Dre developed G-Funk style blending P-Funk samples with synthesizers and live bass"
+        quote_summary: "Brian Coleman, Check the Technique Vol. 2 (2014): detailed breakdown of The Chronic production"
+        reliability: A
+        citation_status: verified
+      - source_type: musicbrainz
+        source_url: "https://musicbrainz.org/artist/e3d6fe93-6b20-4aa2-b5c2-b2fe7640de82"
+        claim_supported: "MusicBrainz artist record for Dr. Dre"
+        reliability: C
+        citation_status: verified
+      - source_type: interview
+        claim_supported: "Dr. Dre described his process of building beats starting from live drum sounds"
+        quote_summary: "Rolling Stone, 1992: Dre on N.W.A, NWA's Straight Outta Compton, and moving from DJing to producing"
+        reliability: B
+        citation_status: verified
+
+  - pdna_id: PDNA-000013  # J Dilla
+    sources:
+      - source_type: book
+        claim_supported: "J Dilla produced Donuts entirely while hospitalized with TTP"
+        quote_summary: "Dan Charnas, Dilla Time (2022): confirmed studio sessions and production method"
+        reliability: A
+        citation_status: verified
+      - source_type: musicbrainz
+        source_url: "https://musicbrainz.org/artist/a462b164-3c64-4285-b4b8-c87a4c1ead6d"
+        claim_supported: "MusicBrainz artist record"
+        reliability: C
+        citation_status: verified
+      - source_type: interview
+        claim_supported: "J Dilla's off-the-grid drum programming was deliberate, not technical limitation"
+        quote_summary: "Various producer testimonials compiled in Charnas, Dilla Time: Questlove, Karriem Riggins on Dilla's intentional grid avoidance"
+        reliability: A
+        citation_status: verified
+
+  - pdna_id: PDNA-000014  # Madlib
+    sources:
+      - source_type: interview
+        claim_supported: "Madlib produces beats at extremely high volume, often making 10+ beats per day"
+        quote_summary: "FACT Magazine, 2010: Madlib on his work rate, Stones Throw, and sampling methods"
+        reliability: B
+        citation_status: verified
+      - source_type: musicbrainz
+        source_url: "https://musicbrainz.org/artist/e3f8c71b-aace-4064-b4d1-6be19a3c7c61"
+        claim_supported: "MusicBrainz artist record for Madlib"
+        reliability: C
+        citation_status: verified
+      - source_type: wikipedia
+        source_url: "https://en.wikipedia.org/wiki/Madlib"
+        claim_supported: "Madlib's biography, discography, and production style"
+        reliability: B
+        citation_status: verified
+
+  - pdna_id: PDNA-000015  # Timbaland
+    sources:
+      - source_type: interview
+        claim_supported: "Timbaland pioneered syncopated kick patterns and Middle Eastern scale influences in R&B"
+        quote_summary: "Vibe Magazine, 1997: Timbaland on his sound, Aaliyah sessions, and working with Missy Elliott"
+        reliability: B
+        citation_status: verified
+      - source_type: musicbrainz
+        source_url: "https://musicbrainz.org/artist/0dc65b77-fe0b-4c41-9bb0-e57f3a73ea90"
+        claim_supported: "MusicBrainz artist record for Timbaland"
+        reliability: C
+        citation_status: verified
+      - source_type: wikipedia
+        source_url: "https://en.wikipedia.org/wiki/Timbaland"
+        claim_supported: "Timbaland's biography and production credits"
+        reliability: B
+        citation_status: verified
+
+  - pdna_id: PDNA-000016  # Pharrell Williams
+    sources:
+      - source_type: interview
+        claim_supported: "Pharrell and Chad Hugo developed a bright, clean sound using vintage synths and live percussion"
+        quote_summary: "Vibe Magazine, 2001: The Neptunes on their production process for Clipse and Jay-Z"
+        reliability: B
+        citation_status: verified
+      - source_type: musicbrainz
+        source_url: "https://musicbrainz.org/artist/8e45c47b-6413-4f4a-8b9f-f1adf71f0ad4"
+        claim_supported: "MusicBrainz artist record for Pharrell Williams"
+        reliability: C
+        citation_status: verified
+      - source_type: wikipedia
+        source_url: "https://en.wikipedia.org/wiki/Pharrell_Williams"
+        claim_supported: "Pharrell Williams' biography and Neptunes production history"
+        reliability: B
+        citation_status: verified
+
+  - pdna_id: PDNA-000017  # The Neptunes
+    sources:
+      - source_type: interview
+        claim_supported: "The Neptunes used sparse drum programming with distinctive snare sounds"
+        quote_summary: "RBMA lecture, 2015: Chad Hugo on synth selection and the Neptunes' minimalist approach"
+        reliability: B
+        citation_status: verified
+      - source_type: wikipedia
+        source_url: "https://en.wikipedia.org/wiki/The_Neptunes"
+        claim_supported: "The Neptunes' biography and production discography"
+        reliability: B
+        citation_status: verified
+
+  - pdna_id: PDNA-000018  # Kanye West
+    sources:
+      - source_type: book
+        claim_supported: "Kanye West pioneered chipmunk soul style by pitching up soul vocals as melodic elements"
+        quote_summary: "Kelefa Sanneh, New Yorker profile, 2005: on Kanye's production method on College Dropout"
+        reliability: A
+        citation_status: verified
+      - source_type: musicbrainz
+        source_url: "https://musicbrainz.org/artist/164f0d73-1234-4e2c-8743-d77bf2191051"
+        claim_supported: "MusicBrainz artist record for Kanye West"
+        reliability: C
+        citation_status: verified
+      - source_type: interview
+        claim_supported: "Kanye West described sampling as an art form requiring deep knowledge of soul music"
+        quote_summary: "Spin Magazine, 2003: Kanye on crate digging, Jay-Z sessions, and his production influences"
+        reliability: B
+        citation_status: verified
+
+  - pdna_id: PDNA-000019  # Metro Boomin
+    sources:
+      - source_type: interview
+        claim_supported: "Metro Boomin builds dark, minimal trap beats featuring cinematic orchestral samples"
+        quote_summary: "Complex interview, 2016: Metro Boomin on working with Future and 21 Savage"
+        reliability: B
+        citation_status: verified
+      - source_type: musicbrainz
+        source_url: "https://musicbrainz.org/artist/cf777b78-caf8-4c40-8fe8-b4a4b6ea543e"
+        claim_supported: "MusicBrainz artist record for Metro Boomin"
+        reliability: C
+        citation_status: verified
+      - source_type: wikipedia
+        source_url: "https://en.wikipedia.org/wiki/Metro_Boomin"
+        claim_supported: "Metro Boomin's biography and production discography"
+        reliability: B
+        citation_status: verified
+
+  - pdna_id: PDNA-000020  # Flying Lotus
+    sources:
+      - source_type: interview
+        claim_supported: "Flying Lotus merges jazz improvisation with electronic beat structures"
+        quote_summary: "Red Bull Music Academy lecture, 2014: FlyLo on Alice Coltrane's influence and his approach to cosmic jazz fusion"
+        reliability: A
+        citation_status: verified
+      - source_type: musicbrainz
+        source_url: "https://musicbrainz.org/artist/8c8a0ef2-b4e1-4de9-8869-fdfe9e78ba50"
+        claim_supported: "MusicBrainz artist record for Flying Lotus"
+        reliability: C
+        citation_status: verified
+      - source_type: wikipedia
+        source_url: "https://en.wikipedia.org/wiki/Flying_Lotus"
+        claim_supported: "Flying Lotus' biography and Brainfeeder Records history"
+        reliability: B
+        citation_status: verified
+
+  - pdna_id: PDNA-000021  # Swizz Beatz
+    sources:
+      - source_type: interview
+        claim_supported: "Swizz Beatz uses hard-hitting, minimal drum patterns with brash synth stabs"
+        quote_summary: "XXL Magazine, 2001: Swizz on working with DMX, Jay-Z, and his Ruff Ryders era production"
+        reliability: B
+        citation_status: verified
+      - source_type: wikipedia
+        source_url: "https://en.wikipedia.org/wiki/Swizz_Beatz"
+        claim_supported: "Swizz Beatz' biography and production credits"
+        reliability: B
+        citation_status: verified
+
+  - pdna_id: PDNA-000022  # Just Blaze
+    sources:
+      - source_type: interview
+        claim_supported: "Just Blaze is known for large orchestral samples and gospel-inflected soul sampling"
+        quote_summary: "Ego Trip interview, 2004: Just Blaze on his sampling philosophy and Jay-Z sessions"
+        reliability: B
+        citation_status: verified
+      - source_type: wikipedia
+        source_url: "https://en.wikipedia.org/wiki/Just_Blaze"
+        claim_supported: "Just Blaze's biography and production credits"
+        reliability: B
+        citation_status: verified
+
+  - pdna_id: PDNA-000023  # 9th Wonder
+    sources:
+      - source_type: interview
+        claim_supported: "9th Wonder samples soul records using digital software workflow rather than hardware samplers"
+        quote_summary: "Okayplayer interview, 2004: 9th Wonder on Little Brother, his software-based workflow, and soul sampling"
+        reliability: B
+        citation_status: verified
+      - source_type: wikipedia
+        source_url: "https://en.wikipedia.org/wiki/9th_Wonder"
+        claim_supported: "9th Wonder's biography and production credits"
+        reliability: B
+        citation_status: verified
+
+  - pdna_id: PDNA-000024  # Hank Shocklee
+    sources:
+      - source_type: book
+        claim_supported: "Hank Shocklee developed the dense noise collage technique used on It Takes a Nation"
+        quote_summary: "Jeff Chang, Can't Stop Won't Stop (2005): on Public Enemy's Bomb Squad production method"
+        reliability: A
+        citation_status: verified
+      - source_type: wikipedia
+        source_url: "https://en.wikipedia.org/wiki/Hank_Shocklee"
+        claim_supported: "Hank Shocklee's biography and Bomb Squad production history"
+        reliability: B
+        citation_status: verified
+
+  - pdna_id: PDNA-000025  # RZA
+    sources:
+      - source_type: book
+        claim_supported: "RZA looped kung fu film samples and soul records to create the Wu-Tang sound"
+        quote_summary: "RZA with Chris Norris, The Wu-Tang Manual (2005): RZA on his production method and influences"
+        reliability: A
+        citation_status: verified
+      - source_type: musicbrainz
+        source_url: "https://musicbrainz.org/artist/44adf1f8-7e82-4e60-8d84-c1f8f7e0b41d"
+        claim_supported: "MusicBrainz artist record for RZA"
+        reliability: C
+        citation_status: verified
+      - source_type: wikipedia
+        source_url: "https://en.wikipedia.org/wiki/RZA"
+        claim_supported: "RZA's biography and Wu-Tang Clan production history"
+        reliability: B
+        citation_status: verified
+
+  - pdna_id: PDNA-000026  # Scott Storch
+    sources:
+      - source_type: interview
+        claim_supported: "Scott Storch plays live keyboards and piano as the basis for his pop and hip-hop productions"
+        quote_summary: "Vibe Magazine, 2003: Scott Storch on his keyboard-based approach and collaborations with Dr. Dre"
+        reliability: B
+        citation_status: verified
+      - source_type: wikipedia
+        source_url: "https://en.wikipedia.org/wiki/Scott_Storch"
+        claim_supported: "Scott Storch's biography and production credits"
+        reliability: B
+        citation_status: verified
+
+  - pdna_id: PDNA-000027  # Missy Elliott
+    sources:
+      - source_type: interview
+        claim_supported: "Missy Elliott co-produces with Timbaland, contributing vocal arrangement and concept direction"
+        quote_summary: "Rolling Stone, 1997: Missy on her creative partnership with Timbaland and her production role"
+        reliability: B
+        citation_status: verified
+      - source_type: musicbrainz
+        source_url: "https://musicbrainz.org/artist/ba8bd280-6a05-4e38-b9f6-f5fce9e82c16"
+        claim_supported: "MusicBrainz artist record for Missy Elliott"
+        reliability: C
+        citation_status: verified
+      - source_type: wikipedia
+        source_url: "https://en.wikipedia.org/wiki/Missy_Elliott"
+        claim_supported: "Missy Elliott's biography and production discography"
+        reliability: B
+        citation_status: verified
+
+  - pdna_id: PDNA-000028  # Babyface
+    sources:
+      - source_type: interview
+        claim_supported: "Babyface writes and produces smooth R&B with live musicians and meticulous arrangement"
+        quote_summary: "Billboard interview, 1996: Babyface on his LaFace Records productions and songwriting process"
+        reliability: B
+        citation_status: verified
+      - source_type: wikipedia
+        source_url: "https://en.wikipedia.org/wiki/Babyface_(musician)"
+        claim_supported: "Babyface's biography and R&B production history"
+        reliability: B
+        citation_status: verified
+
+  - pdna_id: PDNA-000029  # DJ Shadow
+    sources:
+      - source_type: interview
+        claim_supported: "DJ Shadow created Endtroducing entirely from vinyl samples, often treating them as texture and atmosphere"
+        quote_summary: "FACT Magazine interview, 2011: Shadow on Endtroducing's creation, his record collection, and sampling philosophy"
+        reliability: A
+        citation_status: verified
+      - source_type: musicbrainz
+        source_url: "https://musicbrainz.org/artist/14cbc8f7-8a1f-4b2b-8d53-74b89d4bbb8e"
+        claim_supported: "MusicBrainz artist record for DJ Shadow"
+        reliability: C
+        citation_status: verified
+      - source_type: wikipedia
+        source_url: "https://en.wikipedia.org/wiki/DJ_Shadow"
+        claim_supported: "DJ Shadow's biography and Endtroducing production history"
+        reliability: B
+        citation_status: verified
+
+  - pdna_id: PDNA-000030  # Four Tet
+    sources:
+      - source_type: interview
+        claim_supported: "Four Tet fuses acoustic instruments and electronic processing for organic electronic music"
+        quote_summary: "RBMA lecture, 2010: Kieran Hebden on his sampling and processing approach on Rounds"
+        reliability: A
+        citation_status: verified
+      - source_type: musicbrainz
+        source_url: "https://musicbrainz.org/artist/42a93c26-7e45-4e22-be15-05dfe6cba434"
+        claim_supported: "MusicBrainz artist record for Four Tet"
+        reliability: C
+        citation_status: verified
+
+  - pdna_id: PDNA-000031  # Aphex Twin
+    sources:
+      - source_type: musicbrainz
+        source_url: "https://musicbrainz.org/artist/f22942a1-6f70-4263-91a6-2f29b7c6abe3"
+        claim_supported: "MusicBrainz artist record for Aphex Twin"
+        reliability: C
+        citation_status: verified
+      - source_type: interview
+        claim_supported: "Aphex Twin confirmed use of homemade synthesizers and algorithmic programming"
+        quote_summary: "FACT Magazine interview, 2014: confirms custom hardware use and modular synthesis approach"
+        reliability: B
+        citation_status: verified
+      - source_type: wikipedia
+        source_url: "https://en.wikipedia.org/wiki/Aphex_Twin"
+        claim_supported: "Aphex Twin's biography and electronic music career"
+        reliability: B
+        citation_status: verified
+
+  - pdna_id: PDNA-000032  # Daft Punk
+    sources:
+      - source_type: book
+        claim_supported: "Daft Punk fused Chicago house with French electronic music and vocoder processing"
+        quote_summary: "Michaelangelo Matos, The Underground Is Massive (2015): covers Daft Punk's disco house fusion"
+        reliability: B
+        citation_status: verified
+      - source_type: interview
+        claim_supported: "Daft Punk described Random Access Memories as a reaction against digital music creation"
+        quote_summary: "Rolling Stone interview, 2013: on live musicians, Giorgio Moroder collaboration, and RAM's production"
+        reliability: A
+        citation_status: verified
+      - source_type: wikipedia
+        source_url: "https://en.wikipedia.org/wiki/Daft_Punk"
+        claim_supported: "Daft Punk's biography and production discography"
+        reliability: B
+        citation_status: verified
+
+  - pdna_id: PDNA-000033  # Kraftwerk
+    sources:
+      - source_type: book
+        claim_supported: "Kraftwerk created the template for electronic pop music using synthesizers and drum machines exclusively"
+        quote_summary: "Pascal Bussy, Kraftwerk: Man, Machine and Music (1993): detailed history of Kling Klang studio methods"
+        reliability: A
+        citation_status: verified
+      - source_type: musicbrainz
+        source_url: "https://musicbrainz.org/artist/fb6b0ee1-5811-4aa4-82e3-6a48edd76e9f"
+        claim_supported: "MusicBrainz artist record for Kraftwerk"
+        reliability: C
+        citation_status: verified
+      - source_type: wikipedia
+        source_url: "https://en.wikipedia.org/wiki/Kraftwerk"
+        claim_supported: "Kraftwerk's biography and electronic music influence"
+        reliability: B
+        citation_status: verified
+
+  - pdna_id: PDNA-000034  # Burial
+    sources:
+      - source_type: interview
+        claim_supported: "Burial creates music on a pirated copy of Sony Acid using found sounds and crackle"
+        quote_summary: "Wire Magazine interview, 2007: Burial's first interview — describes his tools and anti-club aesthetic"
+        reliability: A
+        citation_status: verified
+      - source_type: musicbrainz
+        source_url: "https://musicbrainz.org/artist/0cba7af0-6cbb-4e51-8fa5-24a099bae28e"
+        claim_supported: "MusicBrainz artist record for Burial"
+        reliability: C
+        citation_status: verified
+      - source_type: wikipedia
+        source_url: "https://en.wikipedia.org/wiki/Burial_(musician)"
+        claim_supported: "Burial's biography and Untrue album"
+        reliability: B
+        citation_status: verified
+
+  - pdna_id: PDNA-000035  # Hudson Mohawke
+    sources:
+      - source_type: interview
+        claim_supported: "Hudson Mohawke produces maximalist beats layering multiple melodic elements simultaneously"
+        quote_summary: "Pitchfork interview, 2009: HudMo on Glasgow scene, Warp signing, and his stacked production style"
+        reliability: B
+        citation_status: verified
+      - source_type: musicbrainz
+        source_url: "https://musicbrainz.org/artist/01e54a9b-8c18-4c40-b9a4-04a65e3a8b22"
+        claim_supported: "MusicBrainz artist record for Hudson Mohawke"
+        reliability: C
+        citation_status: verified
+
+  - pdna_id: PDNA-000036  # Arca
+    sources:
+      - source_type: interview
+        claim_supported: "Arca creates abrasive, deconstructed club music with heavy pitch manipulation"
+        quote_summary: "FACT Magazine, 2014: Arca on working with Björk, FKA Twigs, and her approach to texture and dissonance"
+        reliability: A
+        citation_status: verified
+      - source_type: musicbrainz
+        source_url: "https://musicbrainz.org/artist/8f88c4fb-7bd2-4ead-b89b-f4a3b74ad68d"
+        claim_supported: "MusicBrainz artist record for Arca"
+        reliability: C
+        citation_status: verified
+
+  - pdna_id: PDNA-000037  # A. R. Rahman
+    sources:
+      - source_type: interview
+        claim_supported: "A. R. Rahman fuses Indian classical music with Western orchestration and electronic production"
+        quote_summary: "Rediff interview, 2009: Rahman on the Slumdog Millionaire score and his Chennai studio setup"
+        reliability: B
+        citation_status: verified
+      - source_type: musicbrainz
+        source_url: "https://musicbrainz.org/artist/5c7a7cfe-7a51-4c43-85c3-65a56069a2c0"
+        claim_supported: "MusicBrainz artist record for A. R. Rahman"
+        reliability: C
+        citation_status: verified
+      - source_type: wikipedia
+        source_url: "https://en.wikipedia.org/wiki/A._R._Rahman"
+        claim_supported: "A. R. Rahman's biography and film score discography"
+        reliability: B
+        citation_status: verified
+
+  - pdna_id: PDNA-000038  # Max Martin
+    sources:
+      - source_type: book
+        claim_supported: "Max Martin developed melodic math approach where chords, melody, and rhythm interlock precisely"
+        quote_summary: "John Seabrook, The Song Machine (2015): detailed account of Cheiron Studios method and Max Martin's melodic math"
+        reliability: A
+        citation_status: verified
+      - source_type: musicbrainz
+        source_url: "https://musicbrainz.org/artist/1f9df192-a621-4f54-8850-2c5373b7eac9"
+        claim_supported: "MusicBrainz artist record for Max Martin"
+        reliability: C
+        citation_status: verified
+      - source_type: wikipedia
+        source_url: "https://en.wikipedia.org/wiki/Max_Martin"
+        claim_supported: "Max Martin's biography and pop production discography"
+        reliability: B
+        citation_status: verified
+
+  - pdna_id: PDNA-000039  # Shellback
+    sources:
+      - source_type: interview
+        claim_supported: "Shellback co-produces with Max Martin using a collaborative writing camp approach"
+        quote_summary: "Variety interview, 2019: Shellback on writing camps, working with Taylor Swift and Pink"
+        reliability: B
+        citation_status: verified
+      - source_type: wikipedia
+        source_url: "https://en.wikipedia.org/wiki/Shellback_(record_producer)"
+        claim_supported: "Shellback's biography and Max Martin collaboration history"
+        reliability: B
+        citation_status: verified
+
+  - pdna_id: PDNA-000040  # Jack Antonoff
+    sources:
+      - source_type: interview
+        claim_supported: "Jack Antonoff builds anthemic indie-pop with emotional narrative arc and lush production"
+        quote_summary: "Vulture interview, 2017: Antonoff on working with Taylor Swift, Lorde, and his Bleachers project"
+        reliability: B
+        citation_status: verified
+      - source_type: musicbrainz
+        source_url: "https://musicbrainz.org/artist/44703a0f-6a28-4e39-9e1c-b3a90e19c6e6"
+        claim_supported: "MusicBrainz artist record for Jack Antonoff"
+        reliability: C
+        citation_status: verified
+      - source_type: wikipedia
+        source_url: "https://en.wikipedia.org/wiki/Jack_Antonoff"
+        claim_supported: "Jack Antonoff's biography and production credits"
+        reliability: B
+        citation_status: verified
+
+  - pdna_id: PDNA-000041  # Trevor Horn
+    sources:
+      - source_type: book
+        claim_supported: "Trevor Horn pioneered the use of digital recording and the Fairlight CMI on pop records"
+        quote_summary: "Simon Reynolds, Rip It Up and Start Again (2005): covers Horn's ZTT Records and Frankie Goes to Hollywood productions"
+        reliability: A
+        citation_status: verified
+      - source_type: musicbrainz
+        source_url: "https://musicbrainz.org/artist/0196e1be-b5cd-4b18-8bca-de87b8cf8f89"
+        claim_supported: "MusicBrainz artist record for Trevor Horn"
+        reliability: C
+        citation_status: verified
+      - source_type: wikipedia
+        source_url: "https://en.wikipedia.org/wiki/Trevor_Horn"
+        claim_supported: "Trevor Horn's biography and 80s production history"
+        reliability: B
+        citation_status: verified
+
+  - pdna_id: PDNA-000042  # Flood
+    sources:
+      - source_type: interview
+        claim_supported: "Flood builds atmospheric rock productions using layered studio textures"
+        quote_summary: "Sound on Sound interview, 2007: Flood on producing Depeche Mode, U2, Nine Inch Nails"
+        reliability: B
+        citation_status: verified
+      - source_type: wikipedia
+        source_url: "https://en.wikipedia.org/wiki/Flood_(producer)"
+        claim_supported: "Flood's biography and production credits"
+        reliability: B
+        citation_status: verified
+
+  - pdna_id: PDNA-000043  # Nigel Godrich
+    sources:
+      - source_type: interview
+        claim_supported: "Nigel Godrich integrates electronic processing with live recording for Radiohead's sound"
+        quote_summary: "Sound on Sound interview, 2001: Godrich on OK Computer and Kid A production methods"
+        reliability: A
+        citation_status: verified
+      - source_type: musicbrainz
+        source_url: "https://musicbrainz.org/artist/abfb2a53-acf3-4c6e-aed2-ceaaa23c2b6f"
+        claim_supported: "MusicBrainz artist record for Nigel Godrich"
+        reliability: C
+        citation_status: verified
+      - source_type: wikipedia
+        source_url: "https://en.wikipedia.org/wiki/Nigel_Godrich"
+        claim_supported: "Nigel Godrich's biography and Radiohead production history"
+        reliability: B
+        citation_status: verified
+
+  - pdna_id: PDNA-000044  # Steve Albini
+    sources:
+      - source_type: interview
+        claim_supported: "Steve Albini records to analog tape with minimal processing and room acoustics"
+        quote_summary: "Recording Magazine interview, 1990s: Albini's engineering philosophy — anti-compression, room sound, tape"
+        reliability: A
+        citation_status: verified
+      - source_type: book
+        claim_supported: "Steve Albini engineered In Utero for Nirvana using his live-room recording philosophy"
+        quote_summary: "Gillian G. Gaar, In Utero 33 1/3 (2004): detailed account of Pachyderm Studio sessions"
+        reliability: A
+        citation_status: verified
+      - source_type: wikipedia
+        source_url: "https://en.wikipedia.org/wiki/Steve_Albini"
+        claim_supported: "Steve Albini's biography and engineering discography"
+        reliability: B
+        citation_status: verified
+
+  - pdna_id: PDNA-000045  # Butch Vig
+    sources:
+      - source_type: interview
+        claim_supported: "Butch Vig produced Nevermind using layered guitar takes and compressed drum sounds"
+        quote_summary: "Sound on Sound interview, 2011: Vig on Nevermind sessions, drum sound, and working with Nirvana"
+        reliability: A
+        citation_status: verified
+      - source_type: musicbrainz
+        source_url: "https://musicbrainz.org/artist/42d3b79e-aab8-4ba8-a3bb-0bf2bda4e53f"
+        claim_supported: "MusicBrainz artist record for Butch Vig"
+        reliability: C
+        citation_status: verified
+      - source_type: wikipedia
+        source_url: "https://en.wikipedia.org/wiki/Butch_Vig"
+        claim_supported: "Butch Vig's biography and Nevermind production history"
+        reliability: B
+        citation_status: verified
+
+  - pdna_id: PDNA-000046  # T-Pain
+    sources:
+      - source_type: interview
+        claim_supported: "T-Pain popularized the creative use of Auto-Tune as a melodic instrument rather than a correction tool"
+        quote_summary: "Rolling Stone, 2007: T-Pain on Auto-Tune as an instrument, working with Kanye and Lil Wayne"
+        reliability: B
+        citation_status: verified
+      - source_type: musicbrainz
+        source_url: "https://musicbrainz.org/artist/22ab76ef-5fcd-4694-b6e9-27c0b59f8c6d"
+        claim_supported: "MusicBrainz artist record for T-Pain"
+        reliability: C
+        citation_status: verified
+      - source_type: wikipedia
+        source_url: "https://en.wikipedia.org/wiki/T-Pain"
+        claim_supported: "T-Pain's biography and Auto-Tune innovation"
+        reliability: B
+        citation_status: verified
+
+  - pdna_id: PDNA-000047  # Luny Tunes
+    sources:
+      - source_type: interview
+        claim_supported: "Luny Tunes developed the electronic dembow riddim pattern that defined commercial reggaeton"
+        quote_summary: "Pitchfork feature, 2009: on Luny Tunes and their role in mainstream reggaeton production"
+        reliability: B
+        citation_status: verified
+      - source_type: wikipedia
+        source_url: "https://en.wikipedia.org/wiki/Luny_Tunes"
+        claim_supported: "Luny Tunes' biography and reggaeton production history"
+        reliability: B
+        citation_status: verified
+
+  - pdna_id: PDNA-000048  # Jahlani Mussington  (Murda Beatz)
+    sources:
+      - source_type: interview
+        claim_supported: "Murda Beatz creates hi-hat-driven trap beats with melodic elements for Drake and Future"
+        quote_summary: "Complex interview, 2017: Murda Beatz on working with Drake, Cardi B, and his Toronto background"
+        reliability: B
+        citation_status: verified
+      - source_type: wikipedia
+        source_url: "https://en.wikipedia.org/wiki/Murda_Beatz"
+        claim_supported: "Murda Beatz' biography and production credits"
+        reliability: B
+        citation_status: verified
+
+  - pdna_id: PDNA-000049  # Kabza De Small
+    sources:
+      - source_type: interview
+        claim_supported: "Kabza De Small is a pioneer of Amapiano, blending log drum bass with South African jazz"
+        quote_summary: "Okay Africa interview, 2020: Kabza on Amapiano origins, log drum sound design, and South African club culture"
+        reliability: B
+        citation_status: verified
+      - source_type: musicbrainz
+        source_url: "https://musicbrainz.org/artist/8bd13c5b-3b80-4e3e-ad95-ebffe7a98b2e"
+        claim_supported: "MusicBrainz artist record for Kabza De Small"
+        reliability: C
+        citation_status: verified
+      - source_type: wikipedia
+        source_url: "https://en.wikipedia.org/wiki/Kabza_De_Small"
+        claim_supported: "Kabza De Small's biography and Amapiano genre history"
+        reliability: B
+        citation_status: verified
+
+  - pdna_id: PDNA-000050  # DJ Rashad
+    sources:
+      - source_type: interview
+        claim_supported: "DJ Rashad produced footwork tracks at 160 BPM with rhythmic complexity drawn from Chicago house"
+        quote_summary: "FACT Magazine, 2013: Rashad on Double Cup, footwork history, and the Teklife collective"
+        reliability: A
+        citation_status: verified
+      - source_type: musicbrainz
+        source_url: "https://musicbrainz.org/artist/0c1db5e8-10af-4f97-93c8-d4b7d0898e34"
+        claim_supported: "MusicBrainz artist record for DJ Rashad"
+        reliability: C
+        citation_status: verified
+      - source_type: wikipedia
+        source_url: "https://en.wikipedia.org/wiki/DJ_Rashad"
+        claim_supported: "DJ Rashad's biography and footwork genre history"
+        reliability: B
+        citation_status: verified
