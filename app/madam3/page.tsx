@@ -48,7 +48,7 @@ export default async function Madam3Page(): Promise<React.JSX.Element> {
     <main className={styles.page + " " + brandStyles.brand}>
       <nav className={styles.nav} aria-label="MADAM3 navigation">
         <a href="#top" className={styles.logo}><Image src="/madam3/brand/wordmark.svg" alt="MADAM3" width={760} height={200} className={brandStyles.wordmark} unoptimized /></a>
-        <div><a href="#music">Music</a><a href="#identity">The Artist</a><a href="#portraits">Portraits</a><a href="/madam3/press">Press / EPK</a></div>
+        <div><a href="#music">Music</a><a href="#identity">The Artist</a><a href="#portraits">Portraits</a><a href="/madam3/school-store">School Store</a><a href="/madam3/merch">Merch</a><a href="/madam3/press">Press / EPK</a></div>
         <a className={styles.listenNav} href={APPLE_ARTIST} target="_blank" rel="noreferrer">Listen ↗</a>
       </nav>
 
@@ -116,8 +116,8 @@ export default async function Madam3Page(): Promise<React.JSX.Element> {
 
       <section className={styles.memphis}>
         <span className={styles.eyebrow}>03 / ON THE ROAD</span>
-        <div><h2>MEMPHIS.<br /><em>NEW YEAR. NEW MOMENTUM.</em></h2><p>December 30, 2026 – January 2, 2027. A creative and publicity visit centered on new connections, music discovery and real moments. Media appearances and performances have not been announced or confirmed.</p></div>
-        <span className={styles.memphisDate}>12.30 — 01.02</span>
+        <div><h2>MEMPHIS.<br /><em>NEW YEAR. NEW MOMENTUM.</em></h2><p>December 31, 2026 – January 1, 2027. A one-overnight creative and publicity visit centered on new connections, music discovery and real moments. Media appearances and performances have not been announced or confirmed.</p></div>
+        <span className={styles.memphisDate}>12.31 — 01.01</span>
       </section>
 
       <section className={styles.press} id="press">
