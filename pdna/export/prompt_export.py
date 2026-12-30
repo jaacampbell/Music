@@ -51,6 +51,20 @@ def _build_dna_context(data: dict) -> str:
     if producer_ear:
         lines.append(f"\nProducer ear (how other producers hear this approach):\n{producer_ear}")
 
+    gear = data.get("gear") or []
+    samplers = [g["gear_name"] for g in gear if g.get("gear_category") == "sampler"]
+    daws = [g["gear_name"] for g in gear if g.get("gear_category") == "daw"]
+    if samplers:
+        lines.append(f"Primary sampler(s): {', '.join(samplers)}")
+    if daws:
+        lines.append(f"DAW: {', '.join(daws)}")
+
+    collabs = data.get("collabs") or []
+    key_collabs = [c for c in collabs if c.get("edge_type") in ("co-producer", "beat-sale") and (c.get("strength") or 0) >= 7]
+    if key_collabs:
+        names = ", ".join(c.get("entity_name", "?") for c in key_collabs[:4])
+        lines.append(f"Key creative relationships: {names}")
+
     warnings = data.get("warnings") or []
     major = next((w for w in warnings if w.get("severity") == "major"), None)
     if major:

@@ -78,4 +78,30 @@ def export_producer_markdown(pdna_id: str, db_url: str) -> str:
             lines.append(f"- **{c['title']}** — {artist} ({year}) [{c['role']}, tier {conf}]")
         lines.append("")
 
+    gear = data.get("gear") or []
+    if gear:
+        lines.extend(["## Gear", ""])
+        by_cat: dict[str, list] = {}
+        for g in gear:
+            cat = g.get("gear_category") or "other"
+            by_cat.setdefault(cat, []).append(g)
+        for cat, items in sorted(by_cat.items()):
+            lines.append(f"**{cat.replace('_', ' ').title()}**")
+            for g in items:
+                era = f" ({g['gear_era']})" if g.get("gear_era") else ""
+                lines.append(f"- {g['gear_name']}{era}")
+            lines.append("")
+
+    collabs = data.get("collabs") or []
+    if collabs:
+        lines.extend(["## Collaborators", ""])
+        for c in collabs:
+            entity = c.get("entity_name") or "—"
+            etype = c.get("to_entity_type") or ""
+            etype_str = f" ({etype})" if etype else ""
+            strength = c.get("strength")
+            strength_str = f"  strength {strength}/10" if strength else ""
+            lines.append(f"- **{entity}**{etype_str} — {c.get('edge_type', '?')}{strength_str}")
+        lines.append("")
+
     return "\n".join(lines)

@@ -59,3 +59,34 @@ class TestExports:
     def test_prompt_includes_direction_guidance(self, db_url):
         prompt = generate_prompt("PDNA-000013", "beat_making", "claude", db_url)
         assert "Channel" in prompt, "Prompt should include 'Channel' guidance from inspired directions"
+
+    def test_json_export_includes_gear(self, db_url):
+        data = export_producer_json("PDNA-000013", db_url)
+        assert "gear" in data, "Export must have a 'gear' key"
+        assert len(data["gear"]) >= 1, "J Dilla export should have at least one gear claim"
+        categories = {g["gear_category"] for g in data["gear"]}
+        assert "sampler" in categories, "J Dilla gear should include at least one sampler"
+
+    def test_json_export_includes_collabs(self, db_url):
+        data = export_producer_json("PDNA-000013", db_url)
+        assert "collabs" in data, "Export must have a 'collabs' key"
+        assert len(data["collabs"]) >= 1, "J Dilla export should have at least one collaborator edge"
+
+    def test_json_export_includes_influence_out(self, db_url):
+        data = export_producer_json("PDNA-000013", db_url)
+        assert "influence_out" in data, "Export must have an 'influence_out' key"
+
+    def test_markdown_export_includes_gear_section(self, db_url):
+        md = export_producer_markdown("PDNA-000013", db_url)
+        assert "## Gear" in md, "Markdown should contain a Gear section"
+        assert "MPC" in md or "sampler" in md.lower(), "Gear section should reference sampler"
+
+    def test_markdown_export_includes_collabs_section(self, db_url):
+        md = export_producer_markdown("PDNA-000013", db_url)
+        assert "## Collaborators" in md, "Markdown should contain a Collaborators section"
+
+    def test_prompt_includes_gear_context(self, db_url):
+        prompt = generate_prompt("PDNA-000013", "beat_making", "claude", db_url)
+        assert "MPC" in prompt or "sampler" in prompt.lower() or "SP-1200" in prompt, (
+            "beat_making prompt for J Dilla should reference primary sampler"
+        )

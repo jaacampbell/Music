@@ -90,6 +90,41 @@ def _fetch_iterations(conn, producer_id: int) -> list[dict]:
     return [dict(r._mapping) for r in rows]
 
 
+def _fetch_gear(conn, producer_id: int) -> list[dict]:
+    rows = conn.execute(text(
+        "SELECT gear_category, gear_name, gear_era, status, notes "
+        "FROM gear_claims WHERE producer_id = :pid "
+        "ORDER BY gear_category, gear_name"
+    ), {"pid": producer_id}).fetchall()
+    return [dict(r._mapping) for r in rows]
+
+
+def _fetch_collabs(conn, producer_id: int) -> list[dict]:
+    rows = conn.execute(text(
+        "SELECT ce.to_entity_type, "
+        "COALESCE(p2.name, ce.to_entity_name) AS entity_name, "
+        "p2.pdna_id AS to_pdna_id, "
+        "ce.edge_type, ce.strength, ce.work_count, ce.notes "
+        "FROM collaborator_edges ce "
+        "LEFT JOIN producers p2 ON p2.id = ce.to_producer_id "
+        "WHERE ce.from_producer_id = :pid "
+        "ORDER BY ce.edge_type, entity_name"
+    ), {"pid": producer_id}).fetchall()
+    return [dict(r._mapping) for r in rows]
+
+
+def _fetch_influence_edges(conn, producer_id: int) -> list[dict]:
+    rows = conn.execute(text(
+        "SELECT p2.pdna_id AS to_pdna_id, p2.name AS to_name, "
+        "ie.direction, ie.strength, ie.notes "
+        "FROM influence_edges ie "
+        "JOIN producers p2 ON p2.id = ie.to_producer_id "
+        "WHERE ie.from_producer_id = :pid "
+        "ORDER BY ie.strength DESC NULLS LAST"
+    ), {"pid": producer_id}).fetchall()
+    return [dict(r._mapping) for r in rows]
+
+
 def export_producer_json(pdna_id: str, db_url: str) -> dict:
     engine = create_engine(db_url)
     with engine.connect() as conn:
@@ -122,6 +157,9 @@ def export_producer_json(pdna_id: str, db_url: str) -> dict:
         directions = _fetch_directions(conn, p["id"])
         fusions = _fetch_fusions(conn, p["id"])
         iterations = _fetch_iterations(conn, p["id"])
+        gear = _fetch_gear(conn, p["id"])
+        collabs = _fetch_collabs(conn, p["id"])
+        influence_out = _fetch_influence_edges(conn, p["id"])
 
     out = {
         "pdna_id": p["pdna_id"],
@@ -150,6 +188,9 @@ def export_producer_json(pdna_id: str, db_url: str) -> dict:
         "directions": directions,
         "fusions": fusions,
         "iterations": iterations,
+        "gear": gear,
+        "collabs": collabs,
+        "influence_out": influence_out,
     }
     return out
 
