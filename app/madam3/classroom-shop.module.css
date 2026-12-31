@@ -5,3 +5,24 @@
 @media(max-width:900px){.nav{padding:0 22px}.term{display:none}.classroom{height:620px}.windowWall{width:38%;left:3%}.board{left:43%;width:48%}.poster{right:-38%}.productGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.productStage{height:340px}.intro{gap:30px}.shelfHeader{align-items:start;flex-direction:column}.shelfHeader p{max-width:600px}}
 @media(max-width:620px){.nav{height:66px;padding:0 16px}.navLinks{gap:11px;font-size:7px;letter-spacing:.08em}.wordmark{font-size:23px}.classroom{height:560px;min-height:560px;background:linear-gradient(180deg,#d8d0c9 0 8%,#e8ded1 8% 66%,#8b6551 66% 68%,#5b4037 68% 100%)}.windowWall{left:5%;top:13%;width:40%;height:35%;gap:7px}.window{border-width:6px}.poster{right:-36%;width:36%;padding:9px;border-width:5px}.board{left:8%;top:54%;width:84%;height:29%;padding:7px;transform:none}.boardFrame{padding:15px;gap:8px}.boardFrame strong{font-size:30px}.boardFrame p{font-size:7px}.pennant{right:7%;top:12%;width:22%;height:12%}.deskOne{left:2%;bottom:12%;width:33%;height:15%}.deskTwo{left:27%;bottom:8%;width:29%;height:14%}.teacherDesk{right:3%;bottom:7%;width:35%;height:20%}.sceneCaption{bottom:12px;font-size:7px;letter-spacing:.08em}.sceneIndex{right:13px;top:11%;font-size:6px}.intro{grid-template-columns:1fr;gap:20px;padding:68px 22px}.intro h1{font-size:clamp(45px,12vw,68px)}.introCopy p{font-size:19px}.shopFloor{padding:62px 15px}.productGrid{gap:9px}.productStage{height:245px}.productInfo{padding:13px 11px;display:block}.productInfo h3{font-size:17px}.productInfo p{font-size:9px}.comingSoon{display:inline-block;margin-top:12px}.stageIndex{font-size:6px}.bottomNote{grid-template-columns:1fr;padding:28px 21px}.bottomNote>a{grid-column:1}.footer{flex-wrap:wrap;padding:30px 18px}.footer>span{order:3;width:100%}}
 @media(prefers-reduced-motion:reduce){.page *{scroll-behavior:auto!important;transition:none!important}}
+
+.hoodie .productObject{container-type:inline-size}
+.hoodie .productMark{width:48%;font-size:4cqw;letter-spacing:.05em;line-height:1.05}
+.boardFrame p{margin:0}
+@media(min-width:621px){
+ .windowWall{left:3%;width:27%}
+ .poster{right:-64%;width:58%;padding:1vw;border-width:5px}
+ .poster strong{font-size:2.35vw}
+ .board{left:49%;width:40%}
+ .boardFrame{padding:2vw}
+ .boardFrame strong{font-size:min(4vw,64px)}
+ .pennant{right:1%;width:10%;font-size:1.1vw}
+}
+@media(max-width:620px){
+ .board{top:49%;height:28%}
+ .boardFrame{gap:5px;padding:10px}
+ .boardFrame strong{font-size:clamp(21px,6.2vw,30px)}
+ .poster{width:63%;right:-69%}
+ .poster strong{font-size:3.5vw}
+ .poster small,.poster b{font-size:6px}
+}

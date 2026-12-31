@@ -52,8 +52,8 @@ export default async function Madam3Page(): Promise<React.JSX.Element> {
         <a className={styles.listenNav} href={APPLE_ARTIST} target="_blank" rel="noreferrer">Listen ↗</a>
       </nav>
 
-      <LockerHall />
-      <section className={styles.hero} id="top">
+      <LockerHall single={NEED_M3} />
+      <section className={styles.hero}>
         <div className={styles.heroNoise} aria-hidden="true" />
         <div className={styles.heroSide}>
           <span className={styles.vertical}>INDEPENDENT ARTIST / SOUTHERN ENERGY</span>
@@ -69,7 +69,7 @@ export default async function Madam3Page(): Promise<React.JSX.Element> {
           </div>
         </div>
         <div className={styles.heroArtwork}>
-          <Image className={styles.heroPhoto} src="/madam3/photos/portrait-07.webp" alt="MADAM3 facing the camera in a cowboy hat, brown fur-style jacket and leather dress" fill sizes="(max-width: 720px) 100vw, 46vw" priority unoptimized />
+          <Image className={styles.heroPhoto} src="/madam3/photos/portrait-07.webp" alt="MADAM3 facing the camera in a cowboy hat, brown fur-style jacket and leather dress" fill sizes="(max-width: 720px) 100vw, 46vw" unoptimized />
           <span className={styles.photoMark}>MADAM3 / EDITORIAL</span>
         </div>
         <div className={styles.heroFoot}><span>MUSIC / STYLE / PERSONALITY</span><span>OUT THE CITY · ARTIST DEVELOPMENT</span></div>
@@ -114,7 +114,7 @@ export default async function Madam3Page(): Promise<React.JSX.Element> {
         <a href="/madam3/press#portraits" className={styles.photoCollectionLink}>View the complete portrait collection ↗</a>
       </section>
 
-      <section className={styles.memphis}>
+      <section className={styles.memphis} id="appearances">
         <span className={styles.eyebrow}>03 / ON THE ROAD</span>
         <div><h2>MEMPHIS.<br /><em>NEW YEAR. NEW MOMENTUM.</em></h2><p>December 31, 2026 – January 1, 2027. A one-overnight creative and publicity visit centered on new connections, music discovery and real moments. Media appearances and performances have not been announced or confirmed.</p></div>
         <span className={styles.memphisDate}>12.31 — 01.01</span>
@@ -133,3 +133,4 @@ export default async function Madam3Page(): Promise<React.JSX.Element> {
     </main>
   );
 }
+

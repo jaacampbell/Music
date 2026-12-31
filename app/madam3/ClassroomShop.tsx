@@ -29,7 +29,7 @@ export default function ClassroomShop({view}:{view:ShopView}):React.JSX.Element{
    <div className={styles.sceneCaption}><span>FRESHMAN YEAR / ROOM 03</span><span>NEW ORLEANS <i>·</i> EST. 2026</span></div>
    <div className={styles.sceneIndex}>THE MADAM3 CAMPUS <b>001—004</b></div>
   </section>
-  <section className={styles.intro}><div><span className={styles.kicker}>{isMerch?"THE CAMPUS COLLECTION / PREVIEW":"THE OFFICIAL SCHOOL STORE"}</span><h1>{isMerch?<>REP THE<br/><em>CLASS.</em></>:<>WELCOME TO<br/><em>THE SCHOOL STORE.</em>}</h1></div>
+  <section className={styles.intro}><div><span className={styles.kicker}>{isMerch?"THE CAMPUS COLLECTION / PREVIEW":"THE OFFICIAL SCHOOL STORE"}</span><h1>{isMerch?<>REP THE<br/><em>CLASS.</em></>:<>WELCOME TO<br/><em>THE SCHOOL STORE.</em></>}</h1></div>
    <div className={styles.introCopy}><p>{isMerch?"A first look at the proposed MADAM3 Freshman Year collection. Varsity codes, considered details and everyday pieces from the campus universe.":"Consider this your first day. Step into the MADAM3 Freshman Year world: a campus built around confidence, individuality and a little school spirit."}</p><span className={styles.notice}><i/> COLLECTION PREVIEW · NOT AVAILABLE FOR PURCHASE</span></div>
   </section>
   <section className={styles.shopFloor}><div className={styles.shelfHeader}><div><span className={styles.kicker}>THE MERCH WALL / 001—004</span><h2>{isMerch?"THE FIRST FOUR.":"TAKE SOMETHING FROM CLASS."}</h2></div><p>Four early design studies from the MADAM3 campus collection. Final artwork, materials, sizing, pricing and availability remain subject to artist approval.</p></div>
@@ -42,3 +42,4 @@ export default function ClassroomShop({view}:{view:ShopView}):React.JSX.Element{
   <footer className={styles.footer}><Link className={styles.wordmark} href="/madam3">MADAM<span>3</span></Link><span>FRESHMAN YEAR <i>·</i> SCHOOL STORE</span><Link href="/madam3">BACK TO THE ARTIST ↗</Link></footer>
  </main>;
 }
+
