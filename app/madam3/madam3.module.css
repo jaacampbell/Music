@@ -105,3 +105,30 @@
  .nav>div{order:3;width:100%;justify-content:space-between;gap:8px;padding:6px 0}
  .logo img{width:180px}
 }
+.page{--hot:#ff76a7;--pink:#ff9dbd;background:#10090d}
+.page .nav{background:#0e080b}
+.page .hero{background:linear-gradient(112deg,#1e0610,#54071d 72%,#13090e)}
+.page .featured{display:block;padding:0 0 6vw;max-width:none}
+.page .sectionLead{padding:6vw 5vw 3vw;margin:0}
+.page .sectionLead h2{font-size:clamp(64px,10vw,180px);line-height:.88;margin:16px 0;letter-spacing:-.075em}
+.page .sectionLead h2 br{display:none}
+.page .sectionLead h2 em{font:italic 1em Georgia,serif;color:#ff76a7;margin-left:.15em}
+.page .single{grid-template-columns:1.65fr 1fr;padding:0;border:0;background:#260613;gap:0}
+.recordImage{position:relative;min-height:440px;height:100%}
+.recordImage img,.campus img{object-fit:cover;object-position:69% center}
+.page .singleInfo{padding:4vw}
+.page .moreReleases{margin:28px 5vw 0}
+.page .identity{background:#ffd3db;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4vw;padding:7vw 5vw}
+.page .identityTitle h2{font-size:clamp(32px,5.15vw,88px)}
+.page .identityTitle i,.page .identityCopy h3 em{color:#88082f}
+.page .photoSection{background:#0c080a}
+.campus{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.campus a{display:flex;align-items:end;position:relative;isolation:isolate;aspect-ratio:1.3;overflow:hidden;padding:3vw}
+.campus img{z-index:-2;transition:transform .6s}
+.campus a:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,#130309dd);z-index:-1}
+.campus span{font:italic 4.8vw/1 Georgia,serif;letter-spacing:-.07em}
+.page .memphis{background:#490818}
+.page .press{background:#13080e}
+.page .pressDisclaimer{color:#dbbbc6!important}
+@media(prefers-reduced-motion:no-preference){.campus a:hover img{transform:scale(1.05)}}
+@media(max-width:720px){.campus{grid-template-columns:1fr}.campus a{padding:6vw}.campus span{font-size:10vw}.recordImage{min-height:0;aspect-ratio:1.3;height:auto}.page .singleInfo,.page .identity,.page .sectionLead{padding:42px 6vw}.page .sectionLead h2{font-size:14vw}.page .identityTitle h2{font-size:9vw}}

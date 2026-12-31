@@ -76,9 +76,9 @@ export default async function Madam3Page(): Promise<React.JSX.Element> {
       </section>
 
       <section className={styles.featured} id="music">
-        <div className={styles.sectionLead}><span className={styles.eyebrow}>01 / MUSIC</span><h2>The music is<br /><em>already out.</em></h2><p>Independent releases, personal presence and an evolving sound. Follow the official music catalog.</p></div>
+        <div className={styles.sectionLead}><span className={styles.eyebrow}>01 / MUSIC</span><h2>After<br /><em>hours.</em></h2><p>Follow MADAM3 on Apple Music.</p></div>
         <div className={styles.single}>
-          <div className={styles.cover}><span className={styles.coverTop}>MADAM3 / 2025</span><strong>NEED<br /><i>M3</i></strong><small>TYPOGRAPHIC STUDY · ORIGINAL ART ON APPLE MUSIC</small></div>
+          <div className={styles.recordImage}><Image src="/madam3/campaign/night.webp" alt="Cherry patent heel and a chrome microphone in the back of a convertible" fill sizes="(max-width:720px) 100vw, 40vw" unoptimized /></div>
           <div className={styles.singleInfo}>
             <span className={styles.releaseLabel}>SINGLE · NOVEMBER 26, 2025</span>
             <h3>Need M3</h3>
@@ -114,6 +114,10 @@ export default async function Madam3Page(): Promise<React.JSX.Element> {
         <a href="/madam3/press#portraits" className={styles.photoCollectionLink}>View the complete portrait collection ↗</a>
       </section>
 
+      <section className={styles.campus} id="campus" aria-label="Freshman Year">
+        <a href="/madam3/school-store"><Image src="/madam3/campaign/classroom.webp" alt="" fill sizes="(max-width:720px) 100vw,50vw" unoptimized/><span>After class ↗</span></a>
+        <a href="/madam3/merch"><Image src="/madam3/campaign/boutique.webp" alt="" fill sizes="(max-width:720px) 100vw,50vw" unoptimized/><span>School store ↗</span></a>
+      </section>
       <section className={styles.memphis} id="appearances">
         <span className={styles.eyebrow}>03 / ON THE ROAD</span>
         <div><h2>MEMPHIS.<br /><em>NEW YEAR. NEW MOMENTUM.</em></h2><p>December 31, 2026 – January 1, 2027. A one-overnight creative and publicity visit centered on new connections, music discovery and real moments. Media appearances and performances have not been announced or confirmed.</p></div>
