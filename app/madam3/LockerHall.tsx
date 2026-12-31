@@ -2,7 +2,7 @@
 import {useEffect,useState} from "react";
 import Image from "next/image";
 import styles from "./locker.module.css";
-const rooms=[["Homeroom","Meet the artist","#identity"],["Music Room","Listen to the catalog","#music"],["Freshman Year","The next era",""],["Yearbook","Editorial portraits","#portraits"],["Auditorium","Appearances","#appearances"],["Newspaper","Press and EPK","/madam3/press"],["Principal's Office","Contact MISSY","/madam3/press"],["School Store","Step inside the classroom","/madam3/school-store"],["Merch Counter","Preview the collection","/madam3/merch"]];
+const rooms=[["Homeroom","Meet the artist","#identity"],["Music Room","Listen to the catalog","#music"],["Freshman Year","The next era","#campus"],["Yearbook","Editorial portraits","#portraits"],["Auditorium","Appearances","#appearances"],["Newspaper","Press and EPK","/madam3/press"],["Principal's Office","Contact MISSY","/madam3/press"],["School Store","Step inside the classroom","/madam3/school-store"],["Merch Counter","Preview the collection","/madam3/merch"]];
 
 export default function LockerHall({single}:{single:string}) {
   const [open,setOpen]=useState(-1);

@@ -10,3 +10,12 @@
 @media(max-width:1000px){.gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.compact{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.gallery,.compact{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.figure figcaption span{font-size:8px}.figure figcaption strong{font-size:12px}}
 @media print{.gallery{display:none!important}}
+
+.figure .frame{display:block;width:100%;padding:0;cursor:zoom-in}
+.figure .polaroid{padding:8px}
+.viewer{margin:auto;padding:0;border:none;background:#10070c;color:white;width:min(680px,94vw);max-height:94dvh}
+.viewer::backdrop{background:#100309ef}
+.viewer img{display:block;width:100%;height:77dvh;object-fit:contain}
+.viewer div{display:flex;justify-content:space-between;align-items:center;padding:6px}
+.gallery .viewer button{cursor:pointer;font-size:24px;color:white;background:#3c091c;border:0;width:46px;height:46px}
+.viewer>button{position:absolute;right:6px;top:6px}
