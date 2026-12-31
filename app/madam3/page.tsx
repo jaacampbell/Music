@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import LockerHall from "./LockerHall";
 import PortraitGallery from "./PortraitGallery";
 import styles from "./madam3.module.css";
+import brandStyles from "./brand.module.css";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -43,14 +45,15 @@ export default async function Madam3Page(): Promise<React.JSX.Element> {
   const links = await getPublicLinks();
   const featured = links.filter((link) => ![APPLE_ARTIST, NEED_M3].includes(link.url));
   return (
-    <main className={styles.page}>
+    <main className={styles.page + " " + brandStyles.brand}>
       <nav className={styles.nav} aria-label="MADAM3 navigation">
-        <a href="#top" className={styles.logo}>MADAM<span>3</span></a>
-        <div><a href="#music">Music</a><a href="#identity">The Artist</a><a href="#portraits">Portraits</a><a href="/madam3/press">Press / EPK</a></div>
+        <a href="#top" className={styles.logo}><Image src="/madam3/brand/wordmark.svg" alt="MADAM3" width={760} height={200} className={brandStyles.wordmark} unoptimized /></a>
+        <div><a href="#music">Music</a><a href="#identity">The Artist</a><a href="#portraits">Portraits</a><a href="/madam3/school-store">School Store</a><a href="/madam3/merch">Merch</a><a href="/madam3/press">Press / EPK</a></div>
         <a className={styles.listenNav} href={APPLE_ARTIST} target="_blank" rel="noreferrer">Listen ↗</a>
       </nav>
 
-      <section className={styles.hero} id="top">
+      <LockerHall single={NEED_M3} />
+      <section className={styles.hero}>
         <div className={styles.heroNoise} aria-hidden="true" />
         <div className={styles.heroSide}>
           <span className={styles.vertical}>INDEPENDENT ARTIST / SOUTHERN ENERGY</span>
@@ -66,7 +69,7 @@ export default async function Madam3Page(): Promise<React.JSX.Element> {
           </div>
         </div>
         <div className={styles.heroArtwork}>
-          <Image className={styles.heroPhoto} src="/madam3/photos/portrait-07.webp" alt="MADAM3 facing the camera in a cowboy hat, brown fur-style jacket and leather dress" fill sizes="(max-width: 720px) 100vw, 46vw" priority unoptimized />
+          <Image className={styles.heroPhoto} src="/madam3/photos/portrait-07.webp" alt="MADAM3 facing the camera in a cowboy hat, brown fur-style jacket and leather dress" fill sizes="(max-width: 720px) 100vw, 46vw" unoptimized />
           <span className={styles.photoMark}>MADAM3 / EDITORIAL</span>
         </div>
         <div className={styles.heroFoot}><span>MUSIC / STYLE / PERSONALITY</span><span>OUT THE CITY · ARTIST DEVELOPMENT</span></div>
@@ -111,10 +114,10 @@ export default async function Madam3Page(): Promise<React.JSX.Element> {
         <a href="/madam3/press#portraits" className={styles.photoCollectionLink}>View the complete portrait collection ↗</a>
       </section>
 
-      <section className={styles.memphis}>
+      <section className={styles.memphis} id="appearances">
         <span className={styles.eyebrow}>03 / ON THE ROAD</span>
-        <div><h2>MEMPHIS.<br /><em>NEW YEAR. NEW MOMENTUM.</em></h2><p>December 30, 2026 – January 2, 2027. A creative and publicity visit centered on new connections, music discovery and real moments. Media appearances and performances have not been announced or confirmed.</p></div>
-        <span className={styles.memphisDate}>12.30 — 01.02</span>
+        <div><h2>MEMPHIS.<br /><em>NEW YEAR. NEW MOMENTUM.</em></h2><p>December 31, 2026 – January 1, 2027. A one-overnight creative and publicity visit centered on new connections, music discovery and real moments. Media appearances and performances have not been announced or confirmed.</p></div>
+        <span className={styles.memphisDate}>12.31 — 01.01</span>
       </section>
 
       <section className={styles.press} id="press">
@@ -130,3 +133,4 @@ export default async function Madam3Page(): Promise<React.JSX.Element> {
     </main>
   );
 }
+
